@@ -22,19 +22,30 @@ body{
     linear-gradient(145deg,#080c1d,#10132c 55%,#090d20);
 }
 #stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite ease-in-out}
-@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+.star{
+  position:absolute;width:2.4px;height:2.4px;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.75);
+  animation:starTwinkle 3.2s infinite ease-in-out;
+}
+.star.bright{
+  width:3.2px;height:3.2px;background:#ffd5ed;
+  box-shadow:0 0 10px rgba(242,168,210,.95),0 0 18px rgba(203,181,255,.55);
+}
+@keyframes starTwinkle{
+  0%,100%{opacity:.18;transform:scale(.75)}
+  50%{opacity:1;transform:scale(1.65)}
+}
 .shooting-star{
-  position:fixed;top:-20px;width:90px;height:2px;pointer-events:none;z-index:0;opacity:0;
-  background:linear-gradient(90deg,rgba(255,213,237,.95),rgba(203,181,255,.45),transparent);
-  transform:rotate(-28deg);filter:drop-shadow(0 0 6px rgba(242,168,210,.7));
-  animation:shoot 2.2s ease-out forwards;
+  position:fixed;width:110px;height:2px;pointer-events:none;z-index:0;opacity:0;
+  background:linear-gradient(90deg,rgba(255,213,237,1),rgba(203,181,255,.55),transparent);
+  transform:rotate(-28deg);filter:drop-shadow(0 0 8px rgba(242,168,210,.85));
+  animation:shoot 2.1s ease-out forwards;
 }
 @keyframes shoot{
   0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}
-  15%{opacity:.95}
-  85%{opacity:.65}
-  100%{opacity:0;transform:translate3d(-320px,230px,0) rotate(-28deg)}
+  15%{opacity:1}
+  85%{opacity:.7}
+  100%{opacity:0;transform:translate3d(-360px,250px,0) rotate(-28deg)}
 }
 .heart{position:absolute;bottom:-35px;color:#f5a8d3;opacity:0;animation:floatUp linear forwards;text-shadow:0 0 12px #e78ac5}
 @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.65}90%{opacity:.35}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
@@ -342,36 +353,34 @@ $("restart").addEventListener("click", () => {
   swapStage($("ending"), $("letter"), "prev");
 });
 
-// Create a calm star field.
 const starField = $("stars");
-for(let i = 0; i < 95; i++){
+for(let i = 0; i < 105; i++){
   const el = document.createElement("i");
-  el.className = "star";
-  el.style.left = Math.random()*100 + "%";
-  el.style.top = Math.random()*100 + "%";
+  el.className = i % 5 === 0 ? "star bright" : "star";
+  el.style.left = (Math.random()*100) + "%";
+  el.style.top = (Math.random()*100) + "%";
   el.style.animationDelay = (Math.random()*4) + "s";
-  el.style.animationDuration = (2 + Math.random()*3) + "s";
+  el.style.animationDuration = (1.8 + Math.random()*2.8) + "s";
   starField.appendChild(el);
 }
 
-// Occasional shooting star.
 function shootingStar(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const el = document.createElement("div");
   el.className = "shooting-star";
   el.style.left = (35 + Math.random()*60) + "%";
-  el.style.top = (Math.random()*35) + "%";
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2300);
+  el.style.top = (Math.random()*55) + "%";
+  starField.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
 }
-setInterval(shootingStar, 6500);
+shootingStar();
+setInterval(shootingStar, 3800);
 
-// A few soft floating hearts, added occasionally.
 function heart(){
   const el = document.createElement("span");
   el.className = "heart";
   el.textContent = ["♡","♥","✧"][Math.floor(Math.random()*3)];
-  el.style.left = Math.random()*100 + "%";
+  el.style.left = (Math.random()*100) + "%";
   el.style.fontSize = (12 + Math.random()*13) + "px";
   const duration = 9 + Math.random()*8;
   el.style.animationDuration = duration + "s";
