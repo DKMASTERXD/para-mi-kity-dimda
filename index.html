@@ -9,6 +9,7 @@
 :root{
   --bg:#080c1d; --panel:rgba(20,24,51,.82); --pink:#f2a8d2;
   --pink2:#ffd5ed; --lav:#cbb5ff; --muted:#c8c3dc; --line:rgba(235,196,255,.18);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,8 +39,33 @@ body{
 .heart{position:absolute;bottom:-35px;color:#f5a8d3;opacity:0;animation:floatUp linear forwards;text-shadow:0 0 12px #e78ac5}
 @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.65}90%{opacity:.35}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
 main{position:relative;z-index:1;width:min(760px,92%);margin:auto;padding:34px 0 55px}
-.topline{text-align:center;color:#c9b8e8;font:11px/1.6 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;animation:fadeDown .8s ease both}
+.topline{text-align:center;color:#c9b8e8;font:11px/1.6 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;animation:fadeDown .85s var(--ease) both}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.stage{display:none}
+.stage.active{display:block}
+.stage.enter-next{animation:stageEnterNext .48s var(--ease) both}
+.stage.enter-prev{animation:stageEnterPrev .48s var(--ease) both}
+.stage.leave-next{animation:stageLeaveNext .32s var(--ease) both;pointer-events:none}
+.stage.leave-prev{animation:stageLeavePrev .32s var(--ease) both;pointer-events:none}
+
+@keyframes stageEnterNext{
+  from{opacity:0;transform:translate3d(26px,12px,0) scale(.988)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes stageEnterPrev{
+  from{opacity:0;transform:translate3d(-26px,12px,0) scale(.988)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes stageLeaveNext{
+  from{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  to{opacity:0;transform:translate3d(-24px,-8px,0) scale(.988)}
+}
+@keyframes stageLeavePrev{
+  from{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  to{opacity:0;transform:translate3d(24px,-8px,0) scale(.988)}
+}
+
 .hero{text-align:center;padding:34px 10px 24px}
 .moon{
   width:94px;height:94px;border-radius:50%;margin:0 auto 24px;position:relative;
@@ -53,16 +79,16 @@ main{position:relative;z-index:1;width:min(760px,92%);margin:auto;padding:34px 0
   0%,100%{box-shadow:0 0 28px #c68bdc88,0 0 75px #9d6bc544}
   50%{box-shadow:0 0 38px #f2a8d2aa,0 0 92px #b88bd666}
 }
-h1{font-size:clamp(38px,9vw,66px);font-weight:normal;line-height:1.04;margin:0;color:#fff0fb;text-shadow:0 0 25px #d99ad766;animation:appear .85s ease both}
-.subtitle{font-style:italic;color:var(--pink);font-size:19px;margin:13px 0;animation:appear 1s ease both}
-.intro{max-width:470px;margin:18px auto;color:var(--muted);font-size:15px;line-height:1.8;animation:appear 1.15s ease both}
+h1{font-size:clamp(38px,9vw,66px);font-weight:normal;line-height:1.04;margin:0;color:#fff0fb;text-shadow:0 0 25px #d99ad766}
+.subtitle{font-style:italic;color:var(--pink);font-size:19px;margin:13px 0}
+.intro{max-width:470px;margin:18px auto;color:var(--muted);font-size:15px;line-height:1.8}
 .sparkle{display:inline-block;color:#f8c4e6;animation:sparkleSpin 5s ease-in-out infinite}
 @keyframes sparkleSpin{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.22) rotate(18deg)}}
 button{font:inherit;cursor:pointer;border:0}
 .primary,.navbtn{
  color:#24132c;background:linear-gradient(120deg,#ffd7ed,#d8c2ff);
  border-radius:999px;padding:13px 23px;font: bold 14px Arial,sans-serif;
- box-shadow:0 8px 28px #c68bdc35;transition:transform .2s,filter .2s,box-shadow .25s
+ box-shadow:0 8px 28px #c68bdc35;transition:transform .22s var(--ease),filter .22s var(--ease),box-shadow .25s var(--ease)
 }
 .primary{animation:btnPulse 3.6s ease-in-out infinite}
 @keyframes btnPulse{
@@ -71,44 +97,31 @@ button{font:inherit;cursor:pointer;border:0}
 }
 .primary:hover,.navbtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .primary:active,.navbtn:active{transform:translateY(0) scale(.98)}
-.hint{color:#a9a2c4;font:11px Arial,sans-serif;margin-top:13px;animation:appear 1.3s ease both}
+.hint{color:#a9a2c4;font:11px Arial,sans-serif;margin-top:13px}
+
 .card{
- display:none;position:relative;margin:20px auto 0;padding:clamp(23px,6vw,42px);
+ position:relative;margin:20px auto 0;padding:clamp(23px,6vw,42px);
  border:1px solid var(--line);border-radius:26px;
  background:linear-gradient(145deg,rgba(25,28,59,.91),rgba(18,17,43,.9));
  box-shadow:0 18px 70px #0005, inset 0 1px #ffffff0b;
- backdrop-filter:blur(12px);animation:appear .65s ease both;overflow:hidden;
+ backdrop-filter:blur(12px);overflow:hidden;
 }
-.card.active{display:block}
-.card.turn-next{animation:slideInNext .46s cubic-bezier(.22,1,.36,1) both}
-.card.turn-prev{animation:slideInPrev .46s cubic-bezier(.22,1,.36,1) both}
 .card.flash::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 75% 15%,rgba(255,213,237,.16),transparent 55%);
   animation:pageFlash .55s ease-out forwards;
 }
-@keyframes slideInNext{
-  from{opacity:0;transform:translate3d(28px,10px,0) scale(.99)}
-  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
-}
-@keyframes slideInPrev{
-  from{opacity:0;transform:translate3d(-28px,10px,0) scale(.99)}
-  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
-}
-@keyframes pageFlash{
-  0%{opacity:0}25%{opacity:1}100%{opacity:0}
-}
-@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pageFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 .kicker{font:11px Arial,sans-serif;letter-spacing:2.5px;color:#d7b7f3;text-transform:uppercase}
 .card h2{font-size:clamp(30px,7vw,43px);font-weight:normal;color:#ffd9ef;margin:13px 0 22px}
-.card p{font-size:17px;line-height:1.95;color:#eee5f5;margin:0 0 16px;animation:fadeLine .55s ease both}
+.card p{font-size:17px;line-height:1.95;color:#eee5f5;margin:0 0 16px;animation:fadeLine .55s var(--ease) both}
 .card p:nth-child(2){animation-delay:.08s}
 .card p:nth-child(3){animation-delay:.16s}
 @keyframes fadeLine{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .card p strong{color:#ffd0e9;font-weight:normal}
 .quote{
   border-left:2px solid var(--pink);padding:5px 0 5px 17px;color:#f4c8e5;
-  font-style:italic;margin:22px 0;animation:quoteGlow 4s ease-in-out infinite
+  font-style:italic;margin:22px 0;animation:quoteGlow 4s ease-in-out infinite,fadeLine .6s var(--ease) .22s both
 }
 @keyframes quoteGlow{
   0%,100%{border-left-color:var(--pink);text-shadow:none}
@@ -119,13 +132,13 @@ button{font:inherit;cursor:pointer;border:0}
 .progress-wrap{margin:26px auto 0;max-width:440px}
 .progress-label{display:flex;justify-content:space-between;color:#bdb3d5;font:11px Arial,sans-serif;margin-bottom:9px}
 .progress{height:4px;background:#ffffff18;border-radius:10px;overflow:hidden}
-.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#d9b9ff,#f5a8d2);transition:width .55s cubic-bezier(.22,1,.36,1)}
+.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#d9b9ff,#f5a8d2);transition:width .55s var(--ease)}
 .controls{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
 .navbtn{padding:12px 18px;min-width:112px}
 .navbtn.secondary{background:#ffffff0d;color:#eadcf5;border:1px solid var(--line);box-shadow:none}
 .navbtn:disabled{opacity:.28;cursor:not-allowed;transform:none}
-.final-note{display:none;text-align:center;margin:25px auto 0;padding:25px;border:1px dashed #e8a9d477;border-radius:20px;background:#e8a9d40b}
-.final-note.show{display:block;animation:appear .7s ease}
+
+.final-note{text-align:center;margin:25px auto 0;padding:25px;border:1px dashed #e8a9d477;border-radius:20px;background:#e8a9d40b}
 .final-note h3{font-weight:normal;color:#ffd6ec;font-size:27px}
 .final-note p{line-height:1.9;color:#eee3f3}
 .signature{font-style:italic;color:#ffc7e5!important;font-size:20px!important;margin-top:20px}
@@ -138,7 +151,8 @@ footer{text-align:center;color:#9d96b8;font:11px Arial,sans-serif;margin:34px 0 
 <div id="stars"></div><div class="hearts" id="hearts"></div>
 <main>
   <div class="topline">A little universe, made for you <span class="sparkle">✦</span></div>
-  <section class="hero" id="welcome">
+
+  <section class="hero stage active" id="welcome">
     <div class="moon"></div>
     <h1>Para mi<br>estrella favorita</h1>
     <div class="subtitle">Kristhy ♡</div>
@@ -147,7 +161,7 @@ footer{text-align:center;color:#9d96b8;font:11px Arial,sans-serif;margin:34px 0 
     <div class="hint">Hecha especialmente para ti · sin prisa, lee cada pedacito</div>
   </section>
 
-  <section class="card" id="letter">
+  <section class="card stage" id="letter">
     <div class="kicker" id="kicker">01 · Un comienzo</div>
     <h2 id="title">Eres mi universo</h2>
     <div id="content"></div>
@@ -162,14 +176,14 @@ footer{text-align:center;color:#9d96b8;font:11px Arial,sans-serif;margin:34px 0 
     </div>
   </section>
 
-  <section class="final-note" id="ending">
+  <section class="final-note stage" id="ending">
     <div class="decor">♡ ✦ ♡</div>
     <h3>Y si vuelves a olvidarlo...</h3>
     <p>Quiero que recuerdes que eres alguien inmensamente especial para mí. Gracias por existir, por coincidir conmigo y por hacer que mi mundo tenga una estrella tan bonita.</p>
     <p class="signature">Con todo mi cariño,<br>Deyvid ♡</p>
-    <div class="decor">✧ Ad astra per aspera ✧</div>
     <button class="primary" id="restart">Volver a leer ♡</button>
   </section>
+
   <footer>HECHO CON CARIÑO · PARA KRISTHY ♡</footer>
 </main>
 <script>
@@ -211,69 +225,160 @@ const sections = [
    "Ojalá nos queden muchísimas páginas por escribir juntos. Y mientras llegan, quiero que nunca dudes de lo importante que eres para mí."
   ],q:"Todavía nos quedan muchas estrellas por descubrir."}
 ];
-let index=0;
-const $=id=>document.getElementById(id);
-function triggerPageTurn(dir="next"){
- const card=$("letter");
- card.classList.remove("turn-next","turn-prev","flash");
- void card.offsetWidth;
- card.classList.add(dir==="prev"?"turn-prev":"turn-next","flash");
+
+let index = 0;
+let isTransitioning = false;
+const $ = id => document.getElementById(id);
+
+function clearStageClasses(el){
+  el.classList.remove("enter-next","enter-prev","leave-next","leave-prev","flash");
 }
-function render(dir="next"){
- const s=sections[index];
- $("kicker").textContent=s.k; $("title").textContent=s.t; $("decor").textContent=s.d+"  ✧  ♡  ✧";
- $("content").innerHTML=s.p.map(x=>`<p>${x}</p>`).join("")+`<div class="quote">${s.q}</div>`;
- $("progressText").textContent=`Parte ${index+1} de ${sections.length}`;
- const pct=Math.round((index+1)/sections.length*100);
- $("percent").textContent=pct+"%"; $("bar").style.width=pct+"%";
- $("back").disabled=index===0;
- $("next").textContent=index===sections.length-1?"Terminar ♡":"Siguiente →";
- triggerPageTurn(dir);
+
+function swapStage(fromEl, toEl, dir = "next", onAfterSwap = null){
+  if(!fromEl || !toEl || fromEl === toEl || isTransitioning) return;
+  isTransitioning = true;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const leaveClass = dir === "prev" ? "leave-prev" : "leave-next";
+  const enterClass = dir === "prev" ? "enter-prev" : "enter-next";
+
+  if(reduced){
+    clearStageClasses(fromEl);
+    fromEl.classList.remove("active");
+    if(onAfterSwap) onAfterSwap();
+    clearStageClasses(toEl);
+    toEl.classList.add("active");
+    isTransitioning = false;
+    return;
+  }
+
+  clearStageClasses(fromEl);
+  fromEl.classList.add(leaveClass);
+
+  setTimeout(() => {
+    fromEl.classList.remove("active", leaveClass);
+    if(onAfterSwap) onAfterSwap();
+    clearStageClasses(toEl);
+    toEl.classList.add("active", enterClass);
+    if(toEl.classList.contains("card")) toEl.classList.add("flash");
+    window.scrollTo({top:0,behavior:"smooth"});
+
+    setTimeout(() => {
+      toEl.classList.remove(enterClass, "flash");
+      isTransitioning = false;
+    }, 480);
+  }, 290);
 }
-function showLetter(){
- $("welcome").style.display="none"; $("letter").classList.add("active"); render("next");
- window.scrollTo({top:0,behavior:"smooth"});
+
+function fillLetterContent(){
+  const s = sections[index];
+  $("kicker").textContent = s.k;
+  $("title").textContent = s.t;
+  $("decor").textContent = s.d + "  ✧  ♡  ✧";
+  $("content").innerHTML = s.p.map(x => `<p>${x}</p>`).join("") + `<div class="quote">${s.q}</div>`;
+  $("progressText").textContent = `Parte ${index+1} de ${sections.length}`;
+  const pct = Math.round((index+1)/sections.length*100);
+  $("percent").textContent = pct + "%";
+  $("bar").style.width = pct + "%";
+  $("back").disabled = index === 0;
+  $("next").textContent = index === sections.length - 1 ? "Terminar ♡" : "Siguiente →";
 }
-$("start").addEventListener("click",showLetter);
-$("back").addEventListener("click",()=>{if(index>0){index--;render("prev")}});
-$("next").addEventListener("click",()=>{
- if(index<sections.length-1){index++;render("next");window.scrollTo({top:0,behavior:"smooth"})}
- else{$("letter").classList.remove("active");$("ending").classList.add("show");window.scrollTo({top:0,behavior:"smooth"})}
+
+function turnLetterPage(dir = "next"){
+  if(isTransitioning) return;
+  const card = $("letter");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const leaveClass = dir === "prev" ? "leave-prev" : "leave-next";
+  const enterClass = dir === "prev" ? "enter-prev" : "enter-next";
+
+  if(reduced){
+    fillLetterContent();
+    return;
+  }
+
+  isTransitioning = true;
+  clearStageClasses(card);
+  card.classList.add(leaveClass);
+
+  setTimeout(() => {
+    fillLetterContent();
+    card.classList.remove(leaveClass);
+    void card.offsetWidth;
+    card.classList.add(enterClass, "flash");
+    window.scrollTo({top:0,behavior:"smooth"});
+
+    setTimeout(() => {
+      card.classList.remove(enterClass, "flash");
+      isTransitioning = false;
+    }, 480);
+  }, 270);
+}
+
+$("start").addEventListener("click", () => {
+  index = 0;
+  fillLetterContent();
+  swapStage($("welcome"), $("letter"), "next");
 });
-$("restart").addEventListener("click",()=>{index=0;$("ending").classList.remove("show");showLetter()});
+
+$("back").addEventListener("click", () => {
+  if(index > 0){
+    index--;
+    turnLetterPage("prev");
+  }
+});
+
+$("next").addEventListener("click", () => {
+  if(index < sections.length - 1){
+    index++;
+    turnLetterPage("next");
+  } else {
+    swapStage($("letter"), $("ending"), "next");
+  }
+});
+
+$("restart").addEventListener("click", () => {
+  index = 0;
+  fillLetterContent();
+  swapStage($("ending"), $("letter"), "prev");
+});
+
 // Create a calm star field.
-const starField=$("stars");
-for(let i=0;i<95;i++){
- const el=document.createElement("i");el.className="star";
- el.style.left=Math.random()*100+"%";el.style.top=Math.random()*100+"%";
- el.style.animationDelay=(Math.random()*4)+"s";
- el.style.animationDuration=(2+Math.random()*3)+"s";
- starField.appendChild(el);
+const starField = $("stars");
+for(let i = 0; i < 95; i++){
+  const el = document.createElement("i");
+  el.className = "star";
+  el.style.left = Math.random()*100 + "%";
+  el.style.top = Math.random()*100 + "%";
+  el.style.animationDelay = (Math.random()*4) + "s";
+  el.style.animationDuration = (2 + Math.random()*3) + "s";
+  starField.appendChild(el);
 }
+
 // Occasional shooting star.
 function shootingStar(){
- if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const el=document.createElement("div");
- el.className="shooting-star";
- el.style.left=(35+Math.random()*60)+"%";
- el.style.top=(Math.random()*35)+"%";
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),2300);
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = document.createElement("div");
+  el.className = "shooting-star";
+  el.style.left = (35 + Math.random()*60) + "%";
+  el.style.top = (Math.random()*35) + "%";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2300);
 }
-setInterval(shootingStar,6500);
+setInterval(shootingStar, 6500);
+
 // A few soft floating hearts, added occasionally.
 function heart(){
- const el=document.createElement("span");el.className="heart";
- el.textContent=["♡","♥","✧"][Math.floor(Math.random()*3)];
- el.style.left=Math.random()*100+"%";
- el.style.fontSize=(12+Math.random()*13)+"px";
- const duration=9+Math.random()*8;el.style.animationDuration=duration+"s";
- $("hearts").appendChild(el);setTimeout(()=>el.remove(),duration*1000);
+  const el = document.createElement("span");
+  el.className = "heart";
+  el.textContent = ["♡","♥","✧"][Math.floor(Math.random()*3)];
+  el.style.left = Math.random()*100 + "%";
+  el.style.fontSize = (12 + Math.random()*13) + "px";
+  const duration = 9 + Math.random()*8;
+  el.style.animationDuration = duration + "s";
+  $("hearts").appendChild(el);
+  setTimeout(() => el.remove(), duration*1000);
 }
-setInterval(heart,1500);
+setInterval(heart, 1500);
 </script>
 </body>
 </html>
-```[cite: 1]
-
-Súbelo a tu repo, espera un par de minutos y recarga con **Ctrl + F5** para probar el paso de página. ¿Qué tal se siente ese movimiento?
