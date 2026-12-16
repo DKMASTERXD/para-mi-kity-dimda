@@ -77,9 +77,27 @@ button{font:inherit;cursor:pointer;border:0}
  border:1px solid var(--line);border-radius:26px;
  background:linear-gradient(145deg,rgba(25,28,59,.91),rgba(18,17,43,.9));
  box-shadow:0 18px 70px #0005, inset 0 1px #ffffff0b;
- backdrop-filter:blur(12px);animation:appear .65s ease both;
+ backdrop-filter:blur(12px);animation:appear .65s ease both;overflow:hidden;
 }
 .card.active{display:block}
+.card.turn-next{animation:slideInNext .46s cubic-bezier(.22,1,.36,1) both}
+.card.turn-prev{animation:slideInPrev .46s cubic-bezier(.22,1,.36,1) both}
+.card.flash::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 75% 15%,rgba(255,213,237,.16),transparent 55%);
+  animation:pageFlash .55s ease-out forwards;
+}
+@keyframes slideInNext{
+  from{opacity:0;transform:translate3d(28px,10px,0) scale(.99)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes slideInPrev{
+  from{opacity:0;transform:translate3d(-28px,10px,0) scale(.99)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes pageFlash{
+  0%{opacity:0}25%{opacity:1}100%{opacity:0}
+}
 @keyframes appear{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .kicker{font:11px Arial,sans-serif;letter-spacing:2.5px;color:#d7b7f3;text-transform:uppercase}
 .card h2{font-size:clamp(30px,7vw,43px);font-weight:normal;color:#ffd9ef;margin:13px 0 22px}
@@ -195,7 +213,13 @@ const sections = [
 ];
 let index=0;
 const $=id=>document.getElementById(id);
-function render(){
+function triggerPageTurn(dir="next"){
+ const card=$("letter");
+ card.classList.remove("turn-next","turn-prev","flash");
+ void card.offsetWidth;
+ card.classList.add(dir==="prev"?"turn-prev":"turn-next","flash");
+}
+function render(dir="next"){
  const s=sections[index];
  $("kicker").textContent=s.k; $("title").textContent=s.t; $("decor").textContent=s.d+"  ✧  ♡  ✧";
  $("content").innerHTML=s.p.map(x=>`<p>${x}</p>`).join("")+`<div class="quote">${s.q}</div>`;
@@ -204,15 +228,16 @@ function render(){
  $("percent").textContent=pct+"%"; $("bar").style.width=pct+"%";
  $("back").disabled=index===0;
  $("next").textContent=index===sections.length-1?"Terminar ♡":"Siguiente →";
+ triggerPageTurn(dir);
 }
 function showLetter(){
- $("welcome").style.display="none"; $("letter").classList.add("active"); render();
+ $("welcome").style.display="none"; $("letter").classList.add("active"); render("next");
  window.scrollTo({top:0,behavior:"smooth"});
 }
 $("start").addEventListener("click",showLetter);
-$("back").addEventListener("click",()=>{if(index>0){index--;render()}});
+$("back").addEventListener("click",()=>{if(index>0){index--;render("prev")}});
 $("next").addEventListener("click",()=>{
- if(index<sections.length-1){index++;render();window.scrollTo({top:0,behavior:"smooth"})}
+ if(index<sections.length-1){index++;render("next");window.scrollTo({top:0,behavior:"smooth"})}
  else{$("letter").classList.remove("active");$("ending").classList.add("show");window.scrollTo({top:0,behavior:"smooth"})}
 });
 $("restart").addEventListener("click",()=>{index=0;$("ending").classList.remove("show");showLetter()});
@@ -249,3 +274,6 @@ setInterval(heart,1500);
 </script>
 </body>
 </html>
+```[cite: 1]
+
+Súbelo a tu repo, espera un par de minutos y recarga con **Ctrl + F5** para probar el paso de página. ¿Qué tal se siente ese movimiento?
