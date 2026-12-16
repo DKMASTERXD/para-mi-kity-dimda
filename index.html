@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d20">
+<title>Para mi estrella favorita ♡</title>
+<style>
+:root{
+  --bg:#080c1d; --panel:rgba(20,24,51,.82); --pink:#f2a8d2;
+  --pink2:#ffd5ed; --lav:#cbb5ff; --muted:#c8c3dc; --line:rgba(235,196,255,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden; color:#fff5ff;
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(113,73,164,.24),transparent 38%),
+    radial-gradient(ellipse at 85% 75%,rgba(185,77,145,.14),transparent 35%),
+    linear-gradient(145deg,#080c1d,#10132c 55%,#090d20);
+}
+#stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+.heart{position:absolute;bottom:-35px;color:#f5a8d3;opacity:0;animation:floatUp linear forwards;text-shadow:0 0 12px #e78ac5}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.65}90%{opacity:.35}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;width:min(760px,92%);margin:auto;padding:34px 0 55px}
+.topline{text-align:center;color:#c9b8e8;font:11px/1.6 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.hero{text-align:center;padding:34px 10px 24px}
+.moon{width:94px;height:94px;border-radius:50%;margin:0 auto 24px;position:relative;
+ background:radial-gradient(circle at 35% 35%,#fff0fb,#f1b6df 40%,#b88bd6 72%,#705a9c);
+ box-shadow:0 0 28px #c68bdc88,0 0 75px #9d6bc544}
+.moon:after{content:"";position:absolute;width:94px;height:94px;border-radius:50%;background:#0b1025;left:24px;top:-10px}
+h1{font-size:clamp(38px,9vw,66px);font-weight:normal;line-height:1.04;margin:0;color:#fff0fb;text-shadow:0 0 25px #d99ad766}
+.subtitle{font-style:italic;color:var(--pink);font-size:19px;margin:13px 0}
+.intro{max-width:470px;margin:18px auto;color:var(--muted);font-size:15px;line-height:1.8}
+.sparkle{color:#f8c4e6}
+button{font:inherit;cursor:pointer;border:0}
+.primary,.navbtn{
+ color:#24132c;background:linear-gradient(120deg,#ffd7ed,#d8c2ff);
+ border-radius:999px;padding:13px 23px;font: bold 14px Arial,sans-serif;
+ box-shadow:0 8px 28px #c68bdc35;transition:transform .2s,filter .2s
+}
+.primary:hover,.navbtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hint{color:#a9a2c4;font:11px Arial,sans-serif;margin-top:13px}
+.card{
+ display:none;position:relative;margin:20px auto 0;padding:clamp(23px,6vw,42px);
+ border:1px solid var(--line);border-radius:26px;
+ background:linear-gradient(145deg,rgba(25,28,59,.91),rgba(18,17,43,.9));
+ box-shadow:0 18px 70px #0005, inset 0 1px #ffffff0b;
+ backdrop-filter:blur(12px);animation:appear .65s ease both;
+}
+.card.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2.5px;color:#d7b7f3;text-transform:uppercase}
+.card h2{font-size:clamp(30px,7vw,43px);font-weight:normal;color:#ffd9ef;margin:13px 0 22px}
+.card p{font-size:17px;line-height:1.95;color:#eee5f5;margin:0 0 16px}
+.card p strong{color:#ffd0e9;font-weight:normal}
+.quote{border-left:2px solid var(--pink);padding:5px 0 5px 17px;color:#f4c8e5;font-style:italic;margin:22px 0}
+.decor{display:flex;align-items:center;justify-content:center;gap:13px;color:#efb7dc;font-size:20px;margin:25px 0 5px}
+.snoopy-slot{display:none;max-width:150px;max-height:120px;object-fit:contain;margin:18px auto 0;filter:drop-shadow(0 5px 18px #d98dc955)}
+.snoopy-slot.visible{display:block}
+.progress-wrap{margin:26px auto 0;max-width:440px}
+.progress-label{display:flex;justify-content:space-between;color:#bdb3d5;font:11px Arial,sans-serif;margin-bottom:9px}
+.progress{height:4px;background:#ffffff18;border-radius:10px;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#d9b9ff,#f5a8d2);transition:width .5s}
+.controls{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.navbtn{padding:12px 18px;min-width:112px}
+.navbtn.secondary{background:#ffffff0d;color:#eadcf5;border:1px solid var(--line);box-shadow:none}
+.navbtn:disabled{opacity:.28;cursor:not-allowed;transform:none}
+.final-note{display:none;text-align:center;margin:25px auto 0;padding:25px;border:1px dashed #e8a9d477;border-radius:20px;background:#e8a9d40b}
+.final-note.show{display:block;animation:appear .7s ease}
+.final-note h3{font-weight:normal;color:#ffd6ec;font-size:27px}
+.final-note p{line-height:1.9;color:#eee3f3}
+.signature{font-style:italic;color:#ffc7e5!important;font-size:20px!important;margin-top:20px}
+footer{text-align:center;color:#9d96b8;font:11px Arial,sans-serif;margin:34px 0 0;letter-spacing:1px}
+@media(max-width:480px){main{padding-top:24px}.hero{padding-top:28px}.card p{font-size:16px}.controls .navbtn{min-width:0;flex:1;padding:12px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="hearts" id="hearts"></div>
+<main>
+  <div class="topline">A little universe, made for you <span class="sparkle">✦</span></div>
+  <section class="hero" id="welcome">
+    <div class="moon"></div>
+    <h1>Para mi<br>estrella favorita</h1>
+    <div class="subtitle">Kristhy ♡</div>
+    <p class="intro">Hay cosas que merecen más que unas cuantas palabras.<br>Hoy quiero regalarte un pequeño pedacito de mi corazón.</p>
+    <button class="primary" id="start">Abrir mi carta ♡</button>
+    <div class="hint">Hecha especialmente para ti · sin prisa, lee cada pedacito</div>
+  </section>
+
+  <section class="card" id="letter">
+    <div class="kicker" id="kicker">01 · Un comienzo</div>
+    <h2 id="title">Eres mi universo</h2>
+    <div id="content"></div>
+    <div class="decor" id="decor">✧ ♡ ✧</div>
+    <img class="snoopy-slot" id="snoopy" src="snoopy.png" alt="Ilustración decorativa de Snoopy" onerror="this.style.display='none'">
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="progressText">Parte 1 de 6</span><span id="percent">17%</span></div>
+      <div class="progress"><span id="bar"></span></div>
+    </div>
+    <div class="controls">
+      <button class="navbtn secondary" id="back">← Anterior</button>
+      <button class="navbtn" id="next">Siguiente →</button>
+    </div>
+  </section>
+
+  <section class="final-note" id="ending">
+    <div class="decor">♡ ✦ ♡</div>
+    <h3>Y si vuelves a olvidarlo...</h3>
+    <p>Quiero que recuerdes que eres alguien inmensamente especial para mí. Gracias por existir, por coincidir conmigo y por hacer que mi mundo tenga una estrella tan bonita.</p>
+    <p class="signature">Con todo mi cariño,<br>Deyvid ♡</p>
+    <div class="decor">✧ Ad astra per aspera ✧</div>
+    <button class="primary" id="restart">Volver a leer ♡</button>
+  </section>
+  <footer>HECHO CON CARIÑO · PARA KRISTHY ♡</footer>
+</main>
+<script>
+const sections = [
+ {k:"01 · Un comienzo",t:"Eres mi universo",d:"🌌",
+  p:[
+   "Desde que llegaste a mi vida, muchas cosas cambiaron. Siento que todo comenzó a tomar un rumbo diferente, como si de pronto hubiera encontrado nuevas razones para mirar hacia adelante.",
+   "Me llenaste de esperanzas, de ilusión y de motivos para sonreír. A veces pienso en lo curioso que es encontrar a alguien que, sin proponérselo, termina convirtiéndose en un mundo entero para ti. Y eso eres tú para mí, Kristhy.",
+   "No sé si alguna vez te he explicado lo mucho que significa tenerte en mi vida, pero quería encontrar un espacio para decírtelo con calma."
+  ],q:"Entre tantas cosas bonitas que existen, mi mundo encontró algo especial en ti."},
+ {k:"02 · Nuestra historia",t:"De mejores amigos a algo más",d:"💗",
+  p:[
+   "Quién diría que aquellas dos personas que comenzaron siendo mejores amigos terminarían encontrando algo tan bonito entre ellas.",
+   "No hubo un momento exacto en el que decidí enamorarme de ti. Creo que simplemente ocurrió, conversación tras conversación, risa tras risa, hasta que mi corazón comenzó a enlazarse poco a poco contigo.",
+   "Lo que empezó como una amistad se convirtió en algo que hoy cuido muchísimo. Y si pudiera volver al principio, volvería a elegir conocerte, volvería a elegir cada conversación y dejaría que todo volviera a pasar."
+  ],q:"Mi casualidad favorita terminó siendo una de mis partes favoritas de la vida."},
+ {k:"03 · Gracias por estar",t:"Mi lugar seguro",d:"🫂",
+  p:[
+   "Gracias por escucharme incluso cuando ni yo mismo sé cómo explicar lo que siento. Gracias por estar, por tenerme paciencia y por hacerme sentir acompañado.",
+   "Contigo puedo ser yo mismo, hablar de cualquier tontería o contarte las cosas que llevo dentro. Me hace feliz saber que puedo compartir contigo tanto mis pensamientos más simples como aquellas cosas que de verdad me importan.",
+   "Valoro muchísimo tu forma de estar presente. Quizás no siempre encuentre las palabras para agradecerlo, pero nunca quiero que pienses que esos detalles pasan desapercibidos."
+  ],q:"Qué bonito es encontrar a alguien con quien el corazón puede descansar."},
+ {k:"04 · Mi favorita",t:"Mi estrella favorita",d:"⭐",
+  p:[
+   "Si tuviera que compararte con algo, serías mi estrella favorita. No porque seas una más entre tantas, sino porque, entre todas las luces que existen, hay una que siempre consigue llamar mi atención. Y esa eres tú.",
+   "Me gusta imaginar que incluso en un cielo inmenso siempre sabría dónde buscarte. Así de especial eres para mí: una luz que hace más bonito mi pequeño universo.",
+   "Y si pudiera elegir una y otra vez dónde mirar, siempre te elegiría a ti."
+  ],q:"De todas las estrellas, mi mirada siempre encuentra la misma."},
+ {k:"05 · Cada detalle",t:"Todo lo que amo de ti",d:"🌷",
+  p:[
+   "Me encanta tu personalidad, tus ocurrencias, tu manera de hablar, tus detalles y hasta esas pequeñas cosas que quizás tú ni siquiera notas.",
+   "Me encanta conocerte, descubrir nuevas partes de ti y encontrar razones para quererte incluso en los momentos más sencillos. Me haces feliz con cosas que tal vez parecen pequeñas, pero que para mí significan muchísimo.",
+   "No tienes que ser perfecta para ser maravillosa ante mis ojos. Me gusta que seas tú, con todo lo que te hace única. Y todavía me quedan tantas cosas bonitas por descubrir de ti."
+  ],q:"No me encanta una idea de ti; me encantas tú, tal como eres."},
+ {k:"06 · Lo que viene",t:"Lo que quiero contigo",d:"✨",
+  p:[
+   "Quiero seguir construyendo recuerdos contigo, acompañarte, verte cumplir tus sueños y estar presente en tus días buenos y también en aquellos en los que las cosas no sean tan sencillas.",
+   "No sé qué nos espera más adelante, pero me emociona pensar que todavía tenemos tantas cosas por vivir y descubrir. No necesito que todo sea perfecto; quiero que sigamos construyendo algo bonito, a nuestro ritmo, con cariño, paciencia y muchas ganas de estar el uno para el otro.",
+   "Ojalá nos queden muchísimas páginas por escribir juntos. Y mientras llegan, quiero que nunca dudes de lo importante que eres para mí."
+  ],q:"Todavía nos quedan muchas estrellas por descubrir."}
+];
+let index=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const s=sections[index];
+ $("kicker").textContent=s.k; $("title").textContent=s.t; $("decor").textContent=s.d+"  ✧  ♡  ✧";
+ $("content").innerHTML=s.p.map(x=>`<p>${x}</p>`).join("")+`<div class="quote">${s.q}</div>`;
+ $("progressText").textContent=`Parte ${index+1} de ${sections.length}`;
+ const pct=Math.round((index+1)/sections.length*100);
+ $("percent").textContent=pct+"%"; $("bar").style.width=pct+"%";
+ $("back").disabled=index===0;
+ $("next").textContent=index===sections.length-1?"Terminar ♡":"Siguiente →";
+ // Snoopy is an optional decorative accent, not the theme of the page.
+ $("snoopy").classList.toggle("visible",index===1||index===3||index===5);
+ $("snoopy").style.display=(index===1||index===3||index===5)?"block":"none";
+}
+function showLetter(){
+ $("welcome").style.display="none"; $("letter").classList.add("active"); render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("start").addEventListener("click",showLetter);
+$("back").addEventListener("click",()=>{if(index>0){index--;render()}});
+$("next").addEventListener("click",()=>{
+ if(index<sections.length-1){index++;render();window.scrollTo({top:0,behavior:"smooth"})}
+ else{$("letter").classList.remove("active");$("ending").classList.add("show");window.scrollTo({top:0,behavior:"smooth"})}
+});
+$("restart").addEventListener("click",()=>{index=0;$("ending").classList.remove("show");showLetter()});
+// Create a calm star field.
+const starField=$("stars");
+for(let i=0;i<95;i++){
+ const el=document.createElement("i");el.className="star";
+ el.style.left=Math.random()*100+"%";el.style.top=Math.random()*100+"%";
+ el.style.animationDelay=(Math.random()*4)+"s";
+ el.style.animationDuration=(2+Math.random()*3)+"s";
+ starField.appendChild(el);
+}
+// A few soft floating hearts, added occasionally.
+function heart(){
+ const el=document.createElement("span");el.className="heart";
+ el.textContent=["♡","♥","✧"][Math.floor(Math.random()*3)];
+ el.style.left=Math.random()*100+"%";
+ el.style.fontSize=(12+Math.random()*13)+"px";
+ const duration=9+Math.random()*8;el.style.animationDuration=duration+"s";
+ $("hearts").appendChild(el);setTimeout(()=>el.remove(),duration*1000);
+}
+setInterval(heart,1500);
+</script>
+</body>
+</html>
