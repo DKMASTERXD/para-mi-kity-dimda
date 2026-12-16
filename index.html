@@ -8,12 +8,15 @@
 <style>
 :root{
   --bg:#070a18;
-  --pink:#f5a7d4;
-  --pink-soft:#ffd8ef;
-  --lav:#cbb4ff;
+  --accent:#f5a7d4;
+  --accent-soft:#ffd8ef;
+  --accent-sec:#cbb4ff;
   --text:#fff6ff;
-  --muted:#ccc4df;
-  --line:rgba(236,198,255,.2);
+  --muted:#cfc6e3;
+  --line:rgba(236,198,255,.22);
+  --card-a:rgba(24,27,58,.92);
+  --card-b:rgba(15,15,38,.95);
+  --glow:rgba(245,167,212,.25);
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
@@ -41,9 +44,10 @@ html,body{
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(circle at 20% 20%,rgba(128,78,194,.22),transparent 42%),
-    radial-gradient(circle at 82% 72%,rgba(214,92,163,.16),transparent 40%),
-    radial-gradient(circle at 50% 45%,rgba(74,98,196,.12),transparent 50%);
+    radial-gradient(circle at 20% 20%,var(--aura1,rgba(128,78,194,.24)),transparent 44%),
+    radial-gradient(circle at 82% 72%,var(--aura2,rgba(214,92,163,.18)),transparent 42%),
+    radial-gradient(circle at 50% 45%,var(--aura3,rgba(74,98,196,.14)),transparent 52%);
+  transition:opacity .8s var(--ease);
   animation:auroraDrift 16s ease-in-out infinite alternate;
 }
 @keyframes auroraDrift{
@@ -68,7 +72,7 @@ main{
 }
 .topline span{
   display:inline-block;
-  color:var(--pink-soft);
+  color:var(--accent-soft);
   animation:pulseStar 3s ease-in-out infinite;
 }
 @keyframes pulseStar{
@@ -82,26 +86,26 @@ main{
 
 .screen{display:none}
 .screen.active{display:block}
-.screen.enter-next{animation:screenInNext .55s var(--ease) both}
-.screen.enter-prev{animation:screenInPrev .55s var(--ease) both}
-.screen.leave-next{animation:screenOutNext .32s var(--ease) both;pointer-events:none}
-.screen.leave-prev{animation:screenOutPrev .32s var(--ease) both;pointer-events:none}
+.screen.enter-next{animation:screenInNext .52s var(--ease) both}
+.screen.enter-prev{animation:screenInPrev .52s var(--ease) both}
+.screen.leave-next{animation:screenOutNext .28s var(--ease) both;pointer-events:none}
+.screen.leave-prev{animation:screenOutPrev .28s var(--ease) both;pointer-events:none}
 
 @keyframes screenInNext{
-  from{opacity:0;transform:translate3d(32px,14px,0) scale(.98)}
+  from{opacity:0;transform:translate3d(30px,12px,0) scale(.985)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
 @keyframes screenInPrev{
-  from{opacity:0;transform:translate3d(-32px,14px,0) scale(.98)}
+  from{opacity:0;transform:translate3d(-30px,12px,0) scale(.985)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
 @keyframes screenOutNext{
   from{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  to{opacity:0;transform:translate3d(-28px,-10px,0) scale(.98)}
+  to{opacity:0;transform:translate3d(-26px,-8px,0) scale(.985)}
 }
 @keyframes screenOutPrev{
   from{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  to{opacity:0;transform:translate3d(28px,-10px,0) scale(.98)}
+  to{opacity:0;transform:translate3d(26px,-8px,0) scale(.985)}
 }
 
 .hero{
@@ -120,7 +124,7 @@ main{
   position:absolute;
   inset:0;
   border-radius:50%;
-  border:1px dashed rgba(245,167,212,.32);
+  border:1px dashed rgba(245,167,212,.34);
   animation:spinOrbit 18s linear infinite;
 }
 .orbit-ring::before{
@@ -129,9 +133,9 @@ main{
   top:-9px;
   left:50%;
   transform:translateX(-50%);
-  color:var(--pink-soft);
+  color:var(--accent-soft);
   font-size:13px;
-  text-shadow:0 0 10px var(--pink);
+  text-shadow:0 0 10px var(--accent);
 }
 @keyframes spinOrbit{
   from{transform:rotate(0deg)}
@@ -170,7 +174,7 @@ h1{
 }
 .subtitle{
   font-style:italic;
-  color:var(--pink);
+  color:var(--accent);
   font-size:21px;
   margin:14px 0;
   letter-spacing:.5px;
@@ -190,19 +194,19 @@ button{
 .primary,.navbtn{
   position:relative;
   color:#23112b;
-  background:linear-gradient(120deg,#ffd9ef,#d9c1ff,#ffd9ef);
+  background:linear-gradient(120deg,var(--accent-soft),var(--accent-sec),var(--accent-soft));
   background-size:200% 100%;
   border-radius:999px;
   padding:14px 26px;
   font:bold 14px Arial,sans-serif;
-  box-shadow:0 10px 30px rgba(212,146,232,.32);
+  box-shadow:0 10px 30px var(--glow);
   transition:transform .22s var(--ease),box-shadow .22s var(--ease),background-position .45s var(--ease);
 }
 .primary{
   animation:btnGlow 3.4s ease-in-out infinite;
 }
 @keyframes btnGlow{
-  0%,100%{box-shadow:0 10px 28px rgba(212,146,232,.28)}
+  0%,100%{box-shadow:0 10px 28px var(--glow)}
   50%{box-shadow:0 12px 38px rgba(245,167,212,.52)}
 }
 .primary:hover,.navbtn:hover{
@@ -226,9 +230,10 @@ button{
   padding:clamp(24px,6vw,44px);
   border:1px solid var(--line);
   border-radius:28px;
-  background:linear-gradient(155deg,rgba(24,27,58,.92),rgba(15,15,38,.94));
-  box-shadow:0 22px 75px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  background:linear-gradient(155deg,var(--card-a),var(--card-b));
+  box-shadow:0 22px 75px rgba(0,0,0,.55),0 0 50px var(--glow),inset 0 1px 0 rgba(255,255,255,.09);
   overflow:hidden;
+  transition:border-color .6s var(--ease),box-shadow .6s var(--ease),border-radius .6s var(--ease);
 }
 .card::before{
   content:"";
@@ -237,30 +242,38 @@ button{
   left:-100%;
   width:70%;
   height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,216,239,.85),transparent);
-  animation:borderSweep 6s ease-in-out infinite;
+  background:linear-gradient(90deg,transparent,var(--accent-soft),transparent);
+  animation:borderSweep 5.5s ease-in-out infinite;
 }
 @keyframes borderSweep{
   0%{left:-80%}
   50%,100%{left:140%}
 }
-.kicker{
+.card-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
   font:11px Arial,sans-serif;
-  letter-spacing:2.8px;
-  color:#d9b8f7;
+  letter-spacing:2.4px;
+  color:var(--accent-soft);
   text-transform:uppercase;
 }
 .card h2{
   font-size:clamp(30px,7vw,43px);
   font-weight:normal;
-  color:#ffdbf0;
-  margin:12px 0 22px;
-  text-shadow:0 0 20px rgba(245,167,212,.22);
+  color:var(--accent-soft);
+  margin:14px 0 22px;
+  text-shadow:0 0 22px var(--glow);
+  transition:color .5s var(--ease);
 }
 .card p{
   font-size:17px;
   line-height:1.95;
-  color:#efe6f7;
+  color:#f1e8f8;
   margin:0 0 16px;
   opacity:0;
   animation:lineReveal .55s var(--ease) forwards;
@@ -272,21 +285,118 @@ button{
   from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
 }
+
 .quote{
-  border-left:2px solid var(--pink);
-  padding:6px 0 6px 18px;
-  color:#f6cae7;
+  margin:24px 0;
+  color:var(--accent-soft);
   font-style:italic;
-  margin:22px 0;
   opacity:0;
   animation:lineReveal .6s var(--ease) .3s forwards;
+  transition:all .5s var(--ease);
 }
+.quote.style-cosmic{
+  border-left:2px solid var(--accent);
+  padding:6px 0 6px 18px;
+}
+.quote.style-story{
+  text-align:center;
+  padding:14px 20px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.025);
+  border-radius:12px;
+}
+.quote.style-safe{
+  padding:14px 18px;
+  border-left:3px solid var(--accent-sec);
+  background:rgba(154,180,255,.06);
+  border-radius:0 16px 16px 0;
+}
+.quote.style-star{
+  text-align:center;
+  padding:15px 20px;
+  border:1px solid rgba(255,222,155,.32);
+  background:radial-gradient(circle at center,rgba(255,222,155,.09),transparent 75%);
+  border-radius:18px;
+  color:#ffebb8;
+}
+.quote.style-floral{
+  position:relative;
+  padding:14px 22px;
+  border-radius:18px;
+  background:rgba(245,167,212,.07);
+  border:1px dashed rgba(245,167,212,.35);
+  text-align:center;
+}
+.quote.style-horizon{
+  padding:14px 20px;
+  border-left:2px solid #ffb997;
+  background:linear-gradient(90deg,rgba(255,185,151,.09),transparent);
+  border-radius:0 14px 14px 0;
+  color:#ffe1cf;
+}
+
+.card.theme-0{
+  --accent:#f5a7d4;
+  --accent-soft:#ffd8ef;
+  --accent-sec:#cbb4ff;
+  --line:rgba(220,185,255,.22);
+  --card-a:rgba(24,27,58,.93);
+  --card-b:rgba(15,15,38,.95);
+  --glow:rgba(203,180,255,.24);
+}
+.card.theme-1{
+  --accent:#ff9ec7;
+  --accent-soft:#ffd6e8;
+  --accent-sec:#ffb8d2;
+  --line:rgba(255,175,210,.26);
+  --card-a:rgba(43,21,49,.93);
+  --card-b:rgba(22,13,34,.95);
+  --glow:rgba(255,158,199,.25);
+}
+.card.theme-2{
+  --accent:#9ec5ff;
+  --accent-soft:#dceaff;
+  --accent-sec:#b8c7ff;
+  --line:rgba(165,200,255,.25);
+  --card-a:rgba(18,31,61,.93);
+  --card-b:rgba(12,19,41,.95);
+  --glow:rgba(158,197,255,.24);
+}
+.card.theme-3{
+  --accent:#ffd485;
+  --accent-soft:#ffebb8;
+  --accent-sec:#f7b9e0;
+  --line:rgba(255,216,140,.28);
+  --card-a:rgba(34,28,58,.93);
+  --card-b:rgba(18,15,36,.95);
+  --glow:rgba(255,212,133,.26);
+}
+.card.theme-4{
+  --accent:#f79ad3;
+  --accent-soft:#ffd6ef;
+  --accent-sec:#e6b3ff;
+  --line:rgba(247,168,218,.28);
+  --card-a:rgba(44,20,52,.93);
+  --card-b:rgba(23,12,33,.95);
+  --glow:rgba(247,154,211,.26);
+}
+.card.theme-5{
+  --accent:#ffb599;
+  --accent-soft:#ffe0d1;
+  --accent-sec:#e2b6ff;
+  --line:rgba(255,188,156,.28);
+  --card-a:rgba(42,24,54,.93);
+  --card-b:rgba(20,14,38,.95);
+  --glow:rgba(255,181,153,.26);
+}
+
 .decor{
   display:flex;
   align-items:center;
   justify-content:center;
   gap:14px;
-  color:#f2b8de;
+  color:var(--accent);
   font-size:20px;
   margin:24px 0 6px;
   animation:decorFloat 3.8s ease-in-out infinite;
@@ -309,12 +419,12 @@ button{
   transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
 }
 .dot.active{
-  background:var(--pink-soft);
-  transform:scale(1.4);
-  box-shadow:0 0 10px var(--pink);
+  background:var(--accent-soft);
+  transform:scale(1.45);
+  box-shadow:0 0 10px var(--accent);
 }
 .dot.done{
-  background:rgba(245,167,212,.6);
+  background:rgba(245,167,212,.58);
 }
 .progress-wrap{
   margin:18px auto 0;
@@ -337,8 +447,8 @@ button{
   display:block;
   width:0;
   height:100%;
-  background:linear-gradient(90deg,#d8b8ff,#f5a7d4);
-  transition:width .55s var(--ease);
+  background:linear-gradient(90deg,var(--accent-sec),var(--accent));
+  transition:width .55s var(--ease),background .55s var(--ease);
 }
 .controls{
   display:flex;
@@ -372,7 +482,7 @@ button{
   padding:32px 24px;
   border:1px solid rgba(245,167,212,.32);
   border-radius:26px;
-  background:linear-gradient(155deg,rgba(28,26,62,.9),rgba(17,15,38,.94));
+  background:linear-gradient(155deg,rgba(28,26,62,.92),rgba(17,15,38,.95));
   box-shadow:0 20px 70px rgba(0,0,0,.5);
 }
 .final-note h3{
@@ -410,7 +520,7 @@ footer{
 </style>
 </head>
 <body>
-<div class="aurora"></div>
+<div class="aurora" id="aurora"></div>
 <canvas id="cosmos"></canvas>
 
 <main>
@@ -428,8 +538,8 @@ footer{
     <div class="hint">Hecha especialmente para ti · sin prisa, lee cada pedacito</div>
   </section>
 
-  <section class="card screen" id="letter">
-    <div class="kicker" id="kicker">01 · Un comienzo</div>
+  <section class="card screen theme-0" id="letter">
+    <div class="card-badge" id="kicker">01 · Un comienzo</div>
     <h2 id="title">Eres mi universo</h2>
     <div id="content"></div>
     <div class="decor" id="decor">✧ ♡ ✧</div>
@@ -457,47 +567,119 @@ footer{
 
 <script>
 const sections = [
- {k:"01 · Un comienzo",t:"Eres mi universo",d:"🌌",
+ {
+  k:"01 · Un comienzo",
+  t:"Eres mi universo",
+  d:"🌌",
+  theme:"theme-0",
+  quoteStyle:"style-cosmic",
+  scene:"cosmos",
+  bg:[8,11,26],
+  starRgb:[235,215,255],
+  floaterChars:["✦","♡","✧"],
   p:[
    "Desde que llegaste a mi vida, muchas cosas cambiaron. Siento que todo comenzó a tomar un rumbo diferente, como si de pronto hubiera encontrado nuevas razones para mirar hacia adelante.",
    "Me llenaste de esperanzas, de ilusión y de motivos para sonreír. A veces pienso en lo curioso que es encontrar a alguien que, sin proponérselo, termina convirtiéndose en un mundo entero para ti. Y eso eres tú para mí, Kristhy.",
    "No sé si alguna vez te he explicado lo mucho que significa tenerte en mi vida, pero quería encontrar un espacio para decírtelo con calma."
-  ],q:"Entre tantas cosas bonitas que existen, mi mundo encontró algo especial en ti."},
- {k:"02 · Nuestra historia",t:"De mejores amigos a algo más",d:"💗",
+  ],
+  q:"Entre tantas cosas bonitas que existen, mi mundo encontró algo especial en ti."
+ },
+ {
+  k:"02 · Nuestra historia",
+  t:"De mejores amigos a algo más",
+  d:"💗",
+  theme:"theme-1",
+  quoteStyle:"style-story",
+  scene:"constellation",
+  bg:[22,10,30],
+  starRgb:[255,186,220],
+  floaterChars:["♡","♥","✦"],
   p:[
    "Quién diría que aquellas dos personas que comenzaron siendo mejores amigos terminarían encontrando algo tan bonito entre ellas.",
    "No hubo un momento exacto en el que decidí enamorarme de ti. Creo que simplemente ocurrió, conversación tras conversación, risa tras risa, hasta que mi corazón comenzó a enlazarse poco a poco contigo.",
    "Lo que empezó como una amistad se convirtió en algo que hoy cuido muchísimo. Y si pudiera volver al principio, volvería a elegir conocerte, volvería a elegir cada conversación y dejaría que todo volviera a pasar."
-  ],q:"Mi casualidad favorita terminó siendo una de mis partes favoritas de la vida."},
- {k:"03 · Gracias por estar",t:"Mi lugar seguro",d:"🫂",
+  ],
+  q:"Mi casualidad favorita terminó siendo una de mis partes favoritas de la vida."
+ },
+ {
+  k:"03 · Gracias por estar",
+  t:"Mi lugar seguro",
+  d:"🫂",
+  theme:"theme-2",
+  quoteStyle:"style-safe",
+  scene:"sanctuary",
+  bg:[9,16,36],
+  starRgb:[185,215,255],
+  floaterChars:["✧","♡","·"],
   p:[
    "Gracias por escucharme incluso cuando ni yo mismo sé cómo explicar lo que siento. Gracias por estar, por tenerme paciencia y por hacerme sentir acompañado.",
    "Contigo puedo ser yo mismo, hablar de cualquier tontería o contarte las cosas que llevo dentro. Me hace feliz saber que puedo compartir contigo tanto mis pensamientos más simples como aquellas cosas que de verdad me importan.",
    "Valoro muchísimo tu forma de estar presente. Quizás no siempre encuentre las palabras para agradecerlo, pero nunca quiero que pienses que esos detalles pasan desapercibidos."
-  ],q:"Qué bonito es encontrar a alguien con quien el corazón puede descansar."},
- {k:"04 · Mi favorita",t:"Mi estrella favorita",d:"⭐",
+  ],
+  q:"Qué bonito es encontrar a alguien con quien el corazón puede descansar."
+ },
+ {
+  k:"04 · Mi favorita",
+  t:"Mi estrella favorita",
+  d:"⭐",
+  theme:"theme-3",
+  quoteStyle:"style-star",
+  scene:"northstar",
+  bg:[16,13,34],
+  starRgb:[255,226,162],
+  floaterChars:["★","✦","✧"],
   p:[
    "Si tuviera que compararte con algo, serías mi estrella favorita. No porque seas una más entre tantas, sino porque, entre todas las luces que existen, hay una que siempre consigue llamar mi atención. Y esa eres tú.",
    "Me gusta imaginar que incluso en un cielo inmenso siempre sabría dónde buscarte. Así de especial eres para mí: una luz que hace más bonito mi pequeño universo.",
    "Y si pudiera elegir una y otra vez dónde mirar, siempre te elegiría a ti."
-  ],q:"De todas las estrellas, mi mirada siempre encuentra la misma."},
- {k:"05 · Cada detalle",t:"Todo lo que amo de ti",d:"🌷",
+  ],
+  q:"De todas las estrellas, mi mirada siempre encuentra la misma."
+ },
+ {
+  k:"05 · Cada detalle",
+  t:"Todo lo que amo de ti",
+  d:"🌷",
+  theme:"theme-4",
+  quoteStyle:"style-floral",
+  scene:"petals",
+  bg:[24,11,32],
+  starRgb:[255,194,234],
+  floaterChars:["❀","♡","✿"],
   p:[
    "Me encanta tu personalidad, tus ocurrencias, tu manera de hablar, tus detalles y hasta esas pequeñas cosas que quizás tú ni siquiera notas.",
    "Me encanta conocerte, descubrir nuevas partes de ti y encontrar razones para quererte incluso en los momentos más sencillos. Me haces feliz con cosas que tal vez parecen pequeñas, pero que para mí significan muchísimo.",
    "No tienes que ser perfecta para ser maravillosa ante mis ojos. Me gusta que seas tú, con todo lo que te hace única. Y todavía me quedan tantas cosas bonitas por descubrir de ti."
-  ],q:"No me encanta una idea de ti; me encantas tú, tal como eres."},
- {k:"06 · Lo que viene",t:"Lo que quiero contigo",d:"✨",
+  ],
+  q:"No me encanta una idea de ti; me encantas tú, tal como eres."
+ },
+ {
+  k:"06 · Lo que viene",
+  t:"Lo que quiero contigo",
+  d:"✨",
+  theme:"theme-5",
+  quoteStyle:"style-horizon",
+  scene:"horizon",
+  bg:[23,14,35],
+  starRgb:[255,204,178],
+  floaterChars:["✨","♡","✦"],
   p:[
    "Quiero seguir construyendo recuerdos contigo, acompañarte, verte cumplir tus sueños y estar presente en tus días buenos y también en aquellos en los que las cosas no sean tan sencillas.",
    "No sé qué nos espera más adelante, pero me emociona pensar que todavía tenemos tantas cosas por vivir y descubrir. No necesito que todo sea perfecto; quiero que sigamos construyendo algo bonito, a nuestro ritmo, con cariño, paciencia y muchas ganas de estar el uno para el otro.",
    "Ojalá nos queden muchísimas páginas por escribir juntos. Y mientras llegan, quiero que nunca dudes de lo importante que eres para mí."
-  ],q:"Todavía nos quedan muchas estrellas por descubrir."}
+  ],
+  q:"Todavía nos quedan muchas estrellas por descubrir."
+ }
 ];
 
 const $ = id => document.getElementById(id);
 let index = 0;
 let busy = false;
+let activeScene = "cosmos";
+let currentFloaterChars = ["✦","♡","✧"];
+let targetBg = [7,10,24];
+let currentBg = [7,10,24];
+let targetStarRgb = [255,214,239];
+let currentStarRgb = [255,214,239];
 
 const dotsContainer = $("dots");
 sections.forEach((_, i) => {
@@ -514,12 +696,24 @@ function updateDots(){
   });
 }
 
+function applySceneTheme(s){
+  const card = $("letter");
+  card.className = `card screen active ${s.theme}`;
+  activeScene = s.scene;
+  targetBg = [...s.bg];
+  targetStarRgb = [...s.starRgb];
+  currentFloaterChars = s.floaterChars;
+}
+
 function renderSection(){
   const s = sections[index];
+  applySceneTheme(s);
   $("kicker").textContent = s.k;
   $("title").textContent = s.t;
   $("decor").textContent = s.d + "  ✧  ♡  ✧";
-  $("content").innerHTML = s.p.map(x => `<p>${x}</p>`).join("") + `<div class="quote">${s.q}</div>`;
+  $("content").innerHTML =
+    s.p.map(x => `<p>${x}</p>`).join("") +
+    `<div class="quote ${s.quoteStyle}">${s.q}</div>`;
   $("progressText").textContent = `Parte ${index + 1} de ${sections.length}`;
   const pct = Math.round(((index + 1) / sections.length) * 100);
   $("percent").textContent = pct + "%";
@@ -548,12 +742,12 @@ function switchScreen(fromEl, toEl, dir, beforeEnter){
     clearAnim(toEl);
     toEl.classList.add("active", enterClass);
     window.scrollTo({top:0,behavior:"smooth"});
-    burstParticles(window.innerWidth * 0.5, window.innerHeight * 0.34, 22);
+    burstParticles(window.innerWidth * 0.5, window.innerHeight * 0.34, 24);
     setTimeout(() => {
       toEl.classList.remove(enterClass);
       busy = false;
-    }, 550);
-  }, 300);
+    }, 520);
+  }, 280);
 }
 
 function changeCard(dir){
@@ -572,12 +766,12 @@ function changeCard(dir){
     void card.offsetWidth;
     card.classList.add(enterClass);
     window.scrollTo({top:0,behavior:"smooth"});
-    burstParticles(window.innerWidth * 0.5, window.innerHeight * 0.3, 18);
+    burstParticles(window.innerWidth * 0.5, window.innerHeight * 0.3, 20);
     setTimeout(() => {
       card.classList.remove(enterClass);
       busy = false;
-    }, 550);
-  }, 280);
+    }, 520);
+  }, 260);
 }
 
 $("start").addEventListener("click", () => {
@@ -598,7 +792,11 @@ $("next").addEventListener("click", () => {
     changeCard("next");
   } else {
     switchScreen($("letter"), $("ending"), "next", () => {
-      for(let i = 0; i < 18; i++) spawnFloater(true);
+      activeScene = "finale";
+      targetBg = [14,10,30];
+      targetStarRgb = [255,214,239];
+      currentFloaterChars = ["♡","♥","✦","✧"];
+      for(let i = 0; i < 20; i++) spawnFloater(true);
     });
   }
 });
@@ -629,18 +827,29 @@ window.addEventListener("pointermove", e => {
   targetY = (e.clientY / Math.max(h, 1) - 0.5) * 24;
 }, {passive:true});
 
-const stars = Array.from({length: 130}, () => {
-  const pinkTint = Math.random() < 0.28;
+const stars = Array.from({length: 120}, () => {
+  const tinted = Math.random() < 0.34;
   return {
     x: Math.random(),
     y: Math.random(),
-    r: pinkTint ? 1.3 + Math.random() * 1.4 : 0.7 + Math.random() * 1.3,
+    r: tinted ? 1.35 + Math.random() * 1.45 : 0.75 + Math.random() * 1.25,
     depth: 0.25 + Math.random() * 0.9,
-    speed: 0.015 + Math.random() * 0.035,
+    speed: 0.016 + Math.random() * 0.034,
     phase: Math.random() * Math.PI * 2,
-    pink: pinkTint
+    tinted
   };
 });
+
+const petals = Array.from({length: 26}, () => ({
+  x: Math.random(),
+  y: Math.random(),
+  vx: -0.00045 - Math.random() * 0.0005,
+  vy: 0.0007 + Math.random() * 0.0009,
+  size: 4 + Math.random() * 4.5,
+  rot: Math.random() * Math.PI * 2,
+  vrot: (Math.random() - 0.5) * 0.03,
+  phase: Math.random() * Math.PI * 2
+}));
 
 const meteors = [];
 const sparks = [];
@@ -648,11 +857,11 @@ const floaters = [];
 
 function spawnMeteor(){
   meteors.push({
-    x: w * (0.45 + Math.random() * 0.55),
+    x: w * (0.42 + Math.random() * 0.58),
     y: h * (Math.random() * 0.45),
-    vx: -(6 + Math.random() * 4),
-    vy: 3.5 + Math.random() * 2.5,
-    len: 95 + Math.random() * 65,
+    vx: -(6 + Math.random() * 4.2),
+    vy: 3.4 + Math.random() * 2.5,
+    len: 95 + Math.random() * 70,
     life: 0,
     maxLife: 48 + Math.random() * 20
   });
@@ -661,22 +870,22 @@ function spawnMeteor(){
 function burstParticles(x, y, count){
   for(let i = 0; i < count; i++){
     const angle = Math.random() * Math.PI * 2;
-    const speed = 0.8 + Math.random() * 2.8;
+    const speed = 0.8 + Math.random() * 2.9;
     sparks.push({
       x,
       y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed - 0.4,
-      r: 1.2 + Math.random() * 2,
+      r: 1.3 + Math.random() * 2.1,
       life: 0,
       maxLife: 34 + Math.random() * 22,
-      pink: Math.random() < 0.65
+      tinted: Math.random() < 0.68
     });
   }
 }
 
 function spawnFloater(boost = false){
-  const symbols = ["♡","✦","♥","✧"];
+  const char = currentFloaterChars[Math.floor(Math.random() * currentFloaterChars.length)];
   floaters.push({
     x: Math.random() * w,
     y: h + 20 + Math.random() * (boost ? 120 : 30),
@@ -684,8 +893,8 @@ function spawnFloater(boost = false){
     drift: (Math.random() - 0.5) * 0.5,
     wave: Math.random() * Math.PI * 2,
     size: 12 + Math.random() * 11,
-    alpha: 0.35 + Math.random() * 0.4,
-    char: symbols[Math.floor(Math.random() * symbols.length)]
+    alpha: 0.34 + Math.random() * 0.4,
+    char
   });
 }
 
@@ -695,12 +904,13 @@ for(let i = 0; i < 12; i++){
 }
 
 setInterval(() => {
-  if(meteors.length < 3) spawnMeteor();
-}, 3200);
+  const cap = activeScene === "horizon" || activeScene === "finale" ? 4 : 2;
+  if(meteors.length < cap) spawnMeteor();
+}, 2800);
 
 setInterval(() => {
   if(floaters.length < 24) spawnFloater(false);
-}, 1400);
+}, 1350);
 
 let frame = 0;
 function animate(){
@@ -708,26 +918,129 @@ function animate(){
   pointerX += (targetX - pointerX) * 0.05;
   pointerY += (targetY - pointerY) * 0.05;
 
-  ctx.clearRect(0, 0, w, h);
+  for(let c = 0; c < 3; c++){
+    currentBg[c] += (targetBg[c] - currentBg[c]) * 0.04;
+    currentStarRgb[c] += (targetStarRgb[c] - currentStarRgb[c]) * 0.04;
+  }
 
+  const rBg = Math.round(currentBg[0]);
+  const gBg = Math.round(currentBg[1]);
+  const bBg = Math.round(currentBg[2]);
+  ctx.fillStyle = `rgb(${rBg},${gBg},${bBg})`;
+  ctx.fillRect(0, 0, w, h);
+
+  const sr = Math.round(currentStarRgb[0]);
+  const sg = Math.round(currentStarRgb[1]);
+  const sb = Math.round(currentStarRgb[2]);
+
+  if(activeScene === "horizon"){
+    const horizonGrad = ctx.createLinearGradient(0, h * 0.45, 0, h);
+    horizonGrad.addColorStop(0, "rgba(255,181,153,0)");
+    horizonGrad.addColorStop(0.65, "rgba(255,155,140,0.08)");
+    horizonGrad.addColorStop(1, "rgba(255,204,158,0.18)");
+    ctx.fillStyle = horizonGrad;
+    ctx.fillRect(0, h * 0.45, w, h * 0.55);
+  }
+
+  if(activeScene === "sanctuary"){
+    const cx = w * 0.5 + pointerX * 0.5;
+    const cy = h * 0.42 + pointerY * 0.5;
+    for(let ring = 0; ring < 3; ring++){
+      const pulse = ((frame * 0.008 + ring * 0.33) % 1);
+      const radius = 60 + pulse * Math.min(w, h) * 0.42;
+      const alpha = (1 - pulse) * 0.14;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${sr},${sg},${sb},${alpha})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+
+  if(activeScene === "northstar"){
+    const nx = w * 0.5 + pointerX * 0.6;
+    const ny = h * 0.16 + pointerY * 0.6;
+    const beat = 0.8 + 0.2 * Math.sin(frame * 0.05);
+    const halo = ctx.createRadialGradient(nx, ny, 0, nx, ny, 130 * beat);
+    halo.addColorStop(0, "rgba(255,235,175,0.34)");
+    halo.addColorStop(0.45, "rgba(255,212,133,0.1)");
+    halo.addColorStop(1, "rgba(255,212,133,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(nx, ny, 130 * beat, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = `rgba(255,240,195,${0.55 * beat})`;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(nx - 24 * beat, ny);
+    ctx.lineTo(nx + 24 * beat, ny);
+    ctx.moveTo(nx, ny - 24 * beat);
+    ctx.lineTo(nx, ny + 24 * beat);
+    ctx.stroke();
+  }
+
+  const pts = [];
   for(let i = 0; i < stars.length; i++){
     const s = stars[i];
     const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(frame * s.speed + s.phase));
     const sx = (s.x * w + pointerX * s.depth + w) % w;
     const sy = (s.y * h + pointerY * s.depth + h) % h;
+    if(s.tinted && i < 36) pts.push({x:sx, y:sy, t:twinkle});
 
     ctx.beginPath();
     ctx.arc(sx, sy, s.r * (0.85 + twinkle * 0.35), 0, Math.PI * 2);
-    ctx.fillStyle = s.pink
-      ? `rgba(255, 214, 239, ${twinkle})`
-      : `rgba(255, 255, 255, ${twinkle * 0.92})`;
+    ctx.fillStyle = s.tinted
+      ? `rgba(${sr},${sg},${sb},${twinkle})`
+      : `rgba(255,255,255,${twinkle * 0.92})`;
     ctx.fill();
 
-    if(s.pink && twinkle > 0.72){
+    if(s.tinted && twinkle > 0.72){
       ctx.beginPath();
       ctx.arc(sx, sy, s.r * 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(245, 167, 212, ${(twinkle - 0.72) * 0.45})`;
+      ctx.fillStyle = `rgba(${sr},${sg},${sb},${(twinkle - 0.72) * 0.42})`;
       ctx.fill();
+    }
+  }
+
+  if(activeScene === "constellation"){
+    ctx.lineWidth = 0.8;
+    for(let i = 0; i < pts.length; i++){
+      for(let j = i + 1; j < pts.length; j++){
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const dist = Math.hypot(dx, dy);
+        if(dist < 135){
+          const alpha = (1 - dist / 135) * 0.28;
+          ctx.strokeStyle = `rgba(${sr},${sg},${sb},${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  if(activeScene === "petals"){
+    for(let i = 0; i < petals.length; i++){
+      const p = petals[i];
+      p.x += p.vx + Math.sin(frame * 0.015 + p.phase) * 0.00035;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if(p.y > 1.05){ p.y = -0.05; p.x = Math.random(); }
+      if(p.x < -0.05) p.x = 1.05;
+
+      const px = p.x * w;
+      const py = p.y * h;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(p.rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${sr},${sg},${sb},0.34)`;
+      ctx.fill();
+      ctx.restore();
     }
   }
 
@@ -740,9 +1053,9 @@ function animate(){
     const alpha = progress < 0.2 ? progress / 0.2 : 1 - (progress - 0.2) / 0.8;
 
     const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * (m.len / 7), m.y - m.vy * (m.len / 7));
-    grad.addColorStop(0, `rgba(255, 226, 244, ${Math.max(0, alpha)})`);
-    grad.addColorStop(0.5, `rgba(203, 180, 255, ${Math.max(0, alpha * 0.45)})`);
-    grad.addColorStop(1, "rgba(203, 180, 255, 0)");
+    grad.addColorStop(0, `rgba(255,235,248,${Math.max(0, alpha)})`);
+    grad.addColorStop(0.5, `rgba(${sr},${sg},${sb},${Math.max(0, alpha * 0.45)})`);
+    grad.addColorStop(1, `rgba(${sr},${sg},${sb},0)`);
 
     ctx.strokeStyle = grad;
     ctx.lineWidth = 2;
@@ -765,9 +1078,9 @@ function animate(){
 
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r * a, 0, Math.PI * 2);
-    ctx.fillStyle = p.pink
-      ? `rgba(255, 214, 239, ${a})`
-      : `rgba(203, 180, 255, ${a})`;
+    ctx.fillStyle = p.tinted
+      ? `rgba(${sr},${sg},${sb},${a})`
+      : `rgba(255,255,255,${a})`;
     ctx.fill();
 
     if(p.life >= p.maxLife) sparks.splice(i, 1);
@@ -781,7 +1094,7 @@ function animate(){
     const fadeTop = f.y < 90 ? Math.max(0, f.y / 90) : 1;
 
     ctx.font = `${f.size}px Georgia, serif`;
-    ctx.fillStyle = `rgba(245, 167, 212, ${f.alpha * fadeTop})`;
+    ctx.fillStyle = `rgba(${sr},${sg},${sb},${f.alpha * fadeTop})`;
     ctx.fillText(f.char, f.x, f.y);
 
     if(f.y < -30) floaters.splice(i, 1);
