@@ -40,6 +40,7 @@ body{
   border-radius:50%;
   background:#fff;
   box-shadow:0 0 7px rgba(255,255,255,.8);
+  will-change:transform,opacity;
   animation:blink 2.8s infinite ease-in-out;
 }
 .star.glow{
@@ -49,8 +50,8 @@ body{
   box-shadow:0 0 12px rgba(242,168,210,.95),0 0 22px rgba(203,181,255,.6);
 }
 @keyframes blink{
-  0%,100%{opacity:.2;transform:scale(.75)}
-  50%{opacity:1;transform:scale(1.65)}
+  0%,100%{opacity:.22;transform:scale(.75)}
+  50%{opacity:1;transform:scale(1.6)}
 }
 .meteor{
   position:fixed;
@@ -60,6 +61,7 @@ body{
   background:linear-gradient(90deg,rgba(255,213,237,1),rgba(203,181,255,.5),transparent);
   transform:rotate(-28deg);
   filter:drop-shadow(0 0 8px rgba(242,168,210,.85));
+  will-change:transform,opacity;
   animation:meteorMove 2s ease-out forwards;
 }
 @keyframes meteorMove{
@@ -74,6 +76,7 @@ body{
   color:#f5a8d3;
   opacity:0;
   text-shadow:0 0 12px #e78ac5;
+  will-change:transform,opacity;
   animation:rise linear forwards;
 }
 @keyframes rise{
@@ -197,9 +200,8 @@ button{font:inherit;cursor:pointer;border:0}
   padding:clamp(23px,6vw,42px);
   border:1px solid var(--line);
   border-radius:26px;
-  background:linear-gradient(145deg,rgba(25,28,59,.91),rgba(18,17,43,.9));
+  background:linear-gradient(145deg,rgba(25,28,59,.95),rgba(18,17,43,.95));
   box-shadow:0 18px 70px #0005,inset 0 1px #ffffff0b;
-  backdrop-filter:blur(12px);
 }
 .kicker{
   font:11px Arial,sans-serif;
