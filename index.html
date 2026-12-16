@@ -7,163 +7,317 @@
 <title>Para mi estrella favorita ♡</title>
 <style>
 :root{
-  --bg:#080c1d; --panel:rgba(20,24,51,.82); --pink:#f2a8d2;
-  --pink2:#ffd5ed; --lav:#cbb5ff; --muted:#c8c3dc; --line:rgba(235,196,255,.18);
+  --pink:#f2a8d2;
+  --pink2:#ffd5ed;
+  --muted:#c8c3dc;
+  --line:rgba(235,196,255,.18);
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0; min-height:100vh; overflow-x:hidden; color:#fff5ff;
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#fff5ff;
   font-family:Georgia,"Times New Roman",serif;
   background:
     radial-gradient(ellipse at 18% 12%,rgba(113,73,164,.24),transparent 38%),
     radial-gradient(ellipse at 85% 75%,rgba(185,77,145,.14),transparent 35%),
     linear-gradient(145deg,#080c1d,#10132c 55%,#090d20);
 }
-#stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sky,.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
 .star{
-  position:absolute;width:2.4px;height:2.4px;border-radius:50%;background:#fff;
-  box-shadow:0 0 6px rgba(255,255,255,.75);
-  animation:starTwinkle 3.2s infinite ease-in-out;
+  position:absolute;
+  width:2.5px;
+  height:2.5px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 7px rgba(255,255,255,.8);
+  animation:blink 2.8s infinite ease-in-out;
 }
-.star.bright{
-  width:3.2px;height:3.2px;background:#ffd5ed;
-  box-shadow:0 0 10px rgba(242,168,210,.95),0 0 18px rgba(203,181,255,.55);
+.star.glow{
+  width:3.5px;
+  height:3.5px;
+  background:var(--pink2);
+  box-shadow:0 0 12px rgba(242,168,210,.95),0 0 22px rgba(203,181,255,.6);
 }
-@keyframes starTwinkle{
-  0%,100%{opacity:.18;transform:scale(.75)}
+@keyframes blink{
+  0%,100%{opacity:.2;transform:scale(.75)}
   50%{opacity:1;transform:scale(1.65)}
 }
-.shooting-star{
-  position:fixed;width:110px;height:2px;pointer-events:none;z-index:0;opacity:0;
-  background:linear-gradient(90deg,rgba(255,213,237,1),rgba(203,181,255,.55),transparent);
-  transform:rotate(-28deg);filter:drop-shadow(0 0 8px rgba(242,168,210,.85));
-  animation:shoot 2.1s ease-out forwards;
+.meteor{
+  position:fixed;
+  width:110px;
+  height:2px;
+  opacity:0;
+  background:linear-gradient(90deg,rgba(255,213,237,1),rgba(203,181,255,.5),transparent);
+  transform:rotate(-28deg);
+  filter:drop-shadow(0 0 8px rgba(242,168,210,.85));
+  animation:meteorMove 2s ease-out forwards;
 }
-@keyframes shoot{
+@keyframes meteorMove{
   0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}
   15%{opacity:1}
   85%{opacity:.7}
-  100%{opacity:0;transform:translate3d(-360px,250px,0) rotate(-28deg)}
+  100%{opacity:0;transform:translate3d(-340px,230px,0) rotate(-28deg)}
 }
-.heart{position:absolute;bottom:-35px;color:#f5a8d3;opacity:0;animation:floatUp linear forwards;text-shadow:0 0 12px #e78ac5}
-@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.65}90%{opacity:.35}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-main{position:relative;z-index:1;width:min(760px,92%);margin:auto;padding:34px 0 55px}
-.topline{text-align:center;color:#c9b8e8;font:11px/1.6 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;animation:fadeDown .85s var(--ease) both}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-
-.stage{display:none}
-.stage.active{display:block}
-.stage.enter-next{animation:stageEnterNext .48s var(--ease) both}
-.stage.enter-prev{animation:stageEnterPrev .48s var(--ease) both}
-.stage.leave-next{animation:stageLeaveNext .32s var(--ease) both;pointer-events:none}
-.stage.leave-prev{animation:stageLeavePrev .32s var(--ease) both;pointer-events:none}
-
-@keyframes stageEnterNext{
-  from{opacity:0;transform:translate3d(26px,12px,0) scale(.988)}
-  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.heart{
+  position:absolute;
+  bottom:-35px;
+  color:#f5a8d3;
+  opacity:0;
+  text-shadow:0 0 12px #e78ac5;
+  animation:rise linear forwards;
 }
-@keyframes stageEnterPrev{
-  from{opacity:0;transform:translate3d(-26px,12px,0) scale(.988)}
-  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  12%{opacity:.65}
+  90%{opacity:.35}
+  100%{transform:translateY(-110vh) rotate(35deg);opacity:0}
 }
-@keyframes stageLeaveNext{
-  from{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  to{opacity:0;transform:translate3d(-24px,-8px,0) scale(.988)}
+main{
+  position:relative;
+  z-index:1;
+  width:min(760px,92%);
+  margin:auto;
+  padding:34px 0 55px;
 }
-@keyframes stageLeavePrev{
-  from{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  to{opacity:0;transform:translate3d(24px,-8px,0) scale(.988)}
+.topline{
+  text-align:center;
+  color:#c9b8e8;
+  font:11px/1.6 Arial,sans-serif;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  animation:fadeIn .8s var(--ease) both;
 }
-
+.sparkle{
+  display:inline-block;
+  color:#f8c4e6;
+  animation:spinPulse 4.5s ease-in-out infinite;
+}
+@keyframes spinPulse{
+  0%,100%{transform:scale(1) rotate(0)}
+  50%{transform:scale(1.22) rotate(18deg)}
+}
+.view{display:none}
+.view.active{display:block}
+.view.in-next{animation:inNext .45s var(--ease) both}
+.view.in-prev{animation:inPrev .45s var(--ease) both}
+.view.out-next{animation:outNext .28s var(--ease) both;pointer-events:none}
+.view.out-prev{animation:outPrev .28s var(--ease) both;pointer-events:none}
+@keyframes inNext{
+  from{opacity:0;transform:translate3d(24px,10px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes inPrev{
+  from{opacity:0;transform:translate3d(-24px,10px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes outNext{
+  from{opacity:1;transform:translate3d(0,0,0)}
+  to{opacity:0;transform:translate3d(-24px,-8px,0)}
+}
+@keyframes outPrev{
+  from{opacity:1;transform:translate3d(0,0,0)}
+  to{opacity:0;transform:translate3d(24px,-8px,0)}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
 .hero{text-align:center;padding:34px 10px 24px}
 .moon{
-  width:94px;height:94px;border-radius:50%;margin:0 auto 24px;position:relative;
+  width:94px;
+  height:94px;
+  border-radius:50%;
+  margin:0 auto 24px;
+  position:relative;
   background:radial-gradient(circle at 35% 35%,#fff0fb,#f1b6df 40%,#b88bd6 72%,#705a9c);
   box-shadow:0 0 28px #c68bdc88,0 0 75px #9d6bc544;
-  animation:moonFloat 5.5s ease-in-out infinite,moonGlow 4.5s ease-in-out infinite;
+  animation:floatMoon 5s ease-in-out infinite;
 }
-.moon:after{content:"";position:absolute;width:94px;height:94px;border-radius:50%;background:#0b1025;left:24px;top:-10px}
-@keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes moonGlow{
-  0%,100%{box-shadow:0 0 28px #c68bdc88,0 0 75px #9d6bc544}
-  50%{box-shadow:0 0 38px #f2a8d2aa,0 0 92px #b88bd666}
+.moon:after{
+  content:"";
+  position:absolute;
+  width:94px;
+  height:94px;
+  border-radius:50%;
+  background:#0b1025;
+  left:24px;
+  top:-10px;
 }
-h1{font-size:clamp(38px,9vw,66px);font-weight:normal;line-height:1.04;margin:0;color:#fff0fb;text-shadow:0 0 25px #d99ad766}
-.subtitle{font-style:italic;color:var(--pink);font-size:19px;margin:13px 0}
-.intro{max-width:470px;margin:18px auto;color:var(--muted);font-size:15px;line-height:1.8}
-.sparkle{display:inline-block;color:#f8c4e6;animation:sparkleSpin 5s ease-in-out infinite}
-@keyframes sparkleSpin{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.22) rotate(18deg)}}
+@keyframes floatMoon{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+h1{
+  font-size:clamp(38px,9vw,66px);
+  font-weight:normal;
+  line-height:1.04;
+  margin:0;
+  color:#fff0fb;
+  text-shadow:0 0 25px #d99ad766;
+}
+.subtitle{
+  font-style:italic;
+  color:var(--pink);
+  font-size:19px;
+  margin:13px 0;
+}
+.intro{
+  max-width:470px;
+  margin:18px auto;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+}
 button{font:inherit;cursor:pointer;border:0}
 .primary,.navbtn{
- color:#24132c;background:linear-gradient(120deg,#ffd7ed,#d8c2ff);
- border-radius:999px;padding:13px 23px;font: bold 14px Arial,sans-serif;
- box-shadow:0 8px 28px #c68bdc35;transition:transform .22s var(--ease),filter .22s var(--ease),box-shadow .25s var(--ease)
-}
-.primary{animation:btnPulse 3.6s ease-in-out infinite}
-@keyframes btnPulse{
-  0%,100%{box-shadow:0 8px 28px #c68bdc35}
-  50%{box-shadow:0 10px 34px rgba(242,168,210,.45)}
+  color:#24132c;
+  background:linear-gradient(120deg,#ffd7ed,#d8c2ff);
+  border-radius:999px;
+  padding:13px 23px;
+  font:bold 14px Arial,sans-serif;
+  box-shadow:0 8px 28px #c68bdc35;
+  transition:transform .2s var(--ease),filter .2s var(--ease);
 }
 .primary:hover,.navbtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.primary:active,.navbtn:active{transform:translateY(0) scale(.98)}
+.primary:active,.navbtn:active{transform:scale(.98)}
 .hint{color:#a9a2c4;font:11px Arial,sans-serif;margin-top:13px}
-
 .card{
- position:relative;margin:20px auto 0;padding:clamp(23px,6vw,42px);
- border:1px solid var(--line);border-radius:26px;
- background:linear-gradient(145deg,rgba(25,28,59,.91),rgba(18,17,43,.9));
- box-shadow:0 18px 70px #0005, inset 0 1px #ffffff0b;
- backdrop-filter:blur(12px);overflow:hidden;
+  position:relative;
+  margin:20px auto 0;
+  padding:clamp(23px,6vw,42px);
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:linear-gradient(145deg,rgba(25,28,59,.91),rgba(18,17,43,.9));
+  box-shadow:0 18px 70px #0005,inset 0 1px #ffffff0b;
+  backdrop-filter:blur(12px);
 }
-.card.flash::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 75% 15%,rgba(255,213,237,.16),transparent 55%);
-  animation:pageFlash .55s ease-out forwards;
+.kicker{
+  font:11px Arial,sans-serif;
+  letter-spacing:2.5px;
+  color:#d7b7f3;
+  text-transform:uppercase;
 }
-@keyframes pageFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-.kicker{font:11px Arial,sans-serif;letter-spacing:2.5px;color:#d7b7f3;text-transform:uppercase}
-.card h2{font-size:clamp(30px,7vw,43px);font-weight:normal;color:#ffd9ef;margin:13px 0 22px}
-.card p{font-size:17px;line-height:1.95;color:#eee5f5;margin:0 0 16px;animation:fadeLine .55s var(--ease) both}
-.card p:nth-child(2){animation-delay:.08s}
-.card p:nth-child(3){animation-delay:.16s}
-@keyframes fadeLine{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.card p strong{color:#ffd0e9;font-weight:normal}
+.card h2{
+  font-size:clamp(30px,7vw,43px);
+  font-weight:normal;
+  color:#ffd9ef;
+  margin:13px 0 22px;
+}
+.card p{
+  font-size:17px;
+  line-height:1.95;
+  color:#eee5f5;
+  margin:0 0 16px;
+  animation:fadeIn .5s var(--ease) both;
+}
 .quote{
-  border-left:2px solid var(--pink);padding:5px 0 5px 17px;color:#f4c8e5;
-  font-style:italic;margin:22px 0;animation:quoteGlow 4s ease-in-out infinite,fadeLine .6s var(--ease) .22s both
+  border-left:2px solid var(--pink);
+  padding:5px 0 5px 17px;
+  color:#f4c8e5;
+  font-style:italic;
+  margin:22px 0;
+  animation:fadeIn .6s var(--ease) both;
 }
-@keyframes quoteGlow{
-  0%,100%{border-left-color:var(--pink);text-shadow:none}
-  50%{border-left-color:var(--pink2);text-shadow:0 0 14px rgba(242,168,210,.25)}
+.decor{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  color:#efb7dc;
+  font-size:20px;
+  margin:25px 0 5px;
 }
-.decor{display:flex;align-items:center;justify-content:center;gap:13px;color:#efb7dc;font-size:20px;margin:25px 0 5px;animation:decorFloat 4s ease-in-out infinite}
-@keyframes decorFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .progress-wrap{margin:26px auto 0;max-width:440px}
-.progress-label{display:flex;justify-content:space-between;color:#bdb3d5;font:11px Arial,sans-serif;margin-bottom:9px}
-.progress{height:4px;background:#ffffff18;border-radius:10px;overflow:hidden}
-.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#d9b9ff,#f5a8d2);transition:width .55s var(--ease)}
-.controls{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  color:#bdb3d5;
+  font:11px Arial,sans-serif;
+  margin-bottom:9px;
+}
+.progress{
+  height:4px;
+  background:#ffffff18;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress span{
+  display:block;
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,#d9b9ff,#f5a8d2);
+  transition:width .5s var(--ease);
+}
+.controls{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:30px;
+}
 .navbtn{padding:12px 18px;min-width:112px}
-.navbtn.secondary{background:#ffffff0d;color:#eadcf5;border:1px solid var(--line);box-shadow:none}
+.navbtn.secondary{
+  background:#ffffff0d;
+  color:#eadcf5;
+  border:1px solid var(--line);
+  box-shadow:none;
+}
 .navbtn:disabled{opacity:.28;cursor:not-allowed;transform:none}
-
-.final-note{text-align:center;margin:25px auto 0;padding:25px;border:1px dashed #e8a9d477;border-radius:20px;background:#e8a9d40b}
+.final-note{
+  text-align:center;
+  margin:25px auto 0;
+  padding:25px;
+  border:1px dashed #e8a9d477;
+  border-radius:20px;
+  background:#e8a9d40b;
+}
 .final-note h3{font-weight:normal;color:#ffd6ec;font-size:27px}
 .final-note p{line-height:1.9;color:#eee3f3}
-.signature{font-style:italic;color:#ffc7e5!important;font-size:20px!important;margin-top:20px}
-footer{text-align:center;color:#9d96b8;font:11px Arial,sans-serif;margin:34px 0 0;letter-spacing:1px}
-@media(max-width:480px){main{padding-top:24px}.hero{padding-top:28px}.card p{font-size:16px}.controls .navbtn{min-width:0;flex:1;padding:12px 8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+.signature{
+  font-style:italic;
+  color:#ffc7e5!important;
+  font-size:20px!important;
+  margin-top:20px;
+}
+footer{
+  text-align:center;
+  color:#9d96b8;
+  font:11px Arial,sans-serif;
+  margin:34px 0 0;
+  letter-spacing:1px;
+}
+@media(max-width:480px){
+  main{padding-top:24px}
+  .hero{padding-top:28px}
+  .card p{font-size:16px}
+  .controls .navbtn{min-width:0;flex:1;padding:12px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
 <body>
-<div id="stars"></div><div class="hearts" id="hearts"></div>
+<div class="sky" id="sky"></div>
+<div class="hearts" id="hearts"></div>
 <main>
   <div class="topline">A little universe, made for you <span class="sparkle">✦</span></div>
 
-  <section class="hero stage active" id="welcome">
+  <section class="hero view active" id="welcome">
     <div class="moon"></div>
     <h1>Para mi<br>estrella favorita</h1>
     <div class="subtitle">Kristhy ♡</div>
@@ -172,7 +326,7 @@ footer{text-align:center;color:#9d96b8;font:11px Arial,sans-serif;margin:34px 0 
     <div class="hint">Hecha especialmente para ti · sin prisa, lee cada pedacito</div>
   </section>
 
-  <section class="card stage" id="letter">
+  <section class="card view" id="letter">
     <div class="kicker" id="kicker">01 · Un comienzo</div>
     <h2 id="title">Eres mi universo</h2>
     <div id="content"></div>
@@ -187,7 +341,7 @@ footer{text-align:center;color:#9d96b8;font:11px Arial,sans-serif;margin:34px 0 
     </div>
   </section>
 
-  <section class="final-note stage" id="ending">
+  <section class="final-note view" id="ending">
     <div class="decor">♡ ✦ ♡</div>
     <h3>Y si vuelves a olvidarlo...</h3>
     <p>Quiero que recuerdes que eres alguien inmensamente especial para mí. Gracias por existir, por coincidir conmigo y por hacer que mi mundo tenga una estrella tan bonita.</p>
@@ -238,50 +392,14 @@ const sections = [
 ];
 
 let index = 0;
-let isTransitioning = false;
+let busy = false;
 const $ = id => document.getElementById(id);
 
-function clearStageClasses(el){
-  el.classList.remove("enter-next","enter-prev","leave-next","leave-prev","flash");
+function resetMotion(el){
+  el.classList.remove("in-next","in-prev","out-next","out-prev");
 }
 
-function swapStage(fromEl, toEl, dir = "next", onAfterSwap = null){
-  if(!fromEl || !toEl || fromEl === toEl || isTransitioning) return;
-  isTransitioning = true;
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const leaveClass = dir === "prev" ? "leave-prev" : "leave-next";
-  const enterClass = dir === "prev" ? "enter-prev" : "enter-next";
-
-  if(reduced){
-    clearStageClasses(fromEl);
-    fromEl.classList.remove("active");
-    if(onAfterSwap) onAfterSwap();
-    clearStageClasses(toEl);
-    toEl.classList.add("active");
-    isTransitioning = false;
-    return;
-  }
-
-  clearStageClasses(fromEl);
-  fromEl.classList.add(leaveClass);
-
-  setTimeout(() => {
-    fromEl.classList.remove("active", leaveClass);
-    if(onAfterSwap) onAfterSwap();
-    clearStageClasses(toEl);
-    toEl.classList.add("active", enterClass);
-    if(toEl.classList.contains("card")) toEl.classList.add("flash");
-    window.scrollTo({top:0,behavior:"smooth"});
-
-    setTimeout(() => {
-      toEl.classList.remove(enterClass, "flash");
-      isTransitioning = false;
-    }, 480);
-  }, 290);
-}
-
-function fillLetterContent(){
+function renderSection(){
   const s = sections[index];
   $("kicker").textContent = s.k;
   $("title").textContent = s.t;
@@ -295,99 +413,111 @@ function fillLetterContent(){
   $("next").textContent = index === sections.length - 1 ? "Terminar ♡" : "Siguiente →";
 }
 
-function turnLetterPage(dir = "next"){
-  if(isTransitioning) return;
-  const card = $("letter");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const leaveClass = dir === "prev" ? "leave-prev" : "leave-next";
-  const enterClass = dir === "prev" ? "enter-prev" : "enter-next";
+function transitionView(fromEl, toEl, dir, beforeShow){
+  if(!fromEl || !toEl || busy) return;
+  busy = true;
+  const outClass = dir === "prev" ? "out-prev" : "out-next";
+  const inClass = dir === "prev" ? "in-prev" : "in-next";
 
-  if(reduced){
-    fillLetterContent();
-    return;
-  }
-
-  isTransitioning = true;
-  clearStageClasses(card);
-  card.classList.add(leaveClass);
+  resetMotion(fromEl);
+  fromEl.classList.add(outClass);
 
   setTimeout(() => {
-    fillLetterContent();
-    card.classList.remove(leaveClass);
-    void card.offsetWidth;
-    card.classList.add(enterClass, "flash");
+    fromEl.classList.remove("active", outClass);
+    if(beforeShow) beforeShow();
+    resetMotion(toEl);
+    toEl.classList.add("active", inClass);
     window.scrollTo({top:0,behavior:"smooth"});
-
     setTimeout(() => {
-      card.classList.remove(enterClass, "flash");
-      isTransitioning = false;
-    }, 480);
+      toEl.classList.remove(inClass);
+      busy = false;
+    }, 450);
   }, 270);
+}
+
+function turnSection(dir){
+  if(busy) return;
+  busy = true;
+  const card = $("letter");
+  const outClass = dir === "prev" ? "out-prev" : "out-next";
+  const inClass = dir === "prev" ? "in-prev" : "in-next";
+
+  resetMotion(card);
+  card.classList.add(outClass);
+
+  setTimeout(() => {
+    renderSection();
+    card.classList.remove(outClass);
+    void card.offsetWidth;
+    card.classList.add(inClass);
+    window.scrollTo({top:0,behavior:"smooth"});
+    setTimeout(() => {
+      card.classList.remove(inClass);
+      busy = false;
+    }, 450);
+  }, 250);
 }
 
 $("start").addEventListener("click", () => {
   index = 0;
-  fillLetterContent();
-  swapStage($("welcome"), $("letter"), "next");
+  transitionView($("welcome"), $("letter"), "next", renderSection);
 });
 
 $("back").addEventListener("click", () => {
   if(index > 0){
     index--;
-    turnLetterPage("prev");
+    turnSection("prev");
   }
 });
 
 $("next").addEventListener("click", () => {
   if(index < sections.length - 1){
     index++;
-    turnLetterPage("next");
+    turnSection("next");
   } else {
-    swapStage($("letter"), $("ending"), "next");
+    transitionView($("letter"), $("ending"), "next");
   }
 });
 
 $("restart").addEventListener("click", () => {
   index = 0;
-  fillLetterContent();
-  swapStage($("ending"), $("letter"), "prev");
+  transitionView($("ending"), $("letter"), "prev", renderSection);
 });
 
-const starField = $("stars");
-for(let i = 0; i < 105; i++){
-  const el = document.createElement("i");
-  el.className = i % 5 === 0 ? "star bright" : "star";
-  el.style.left = (Math.random()*100) + "%";
-  el.style.top = (Math.random()*100) + "%";
-  el.style.animationDelay = (Math.random()*4) + "s";
-  el.style.animationDuration = (1.8 + Math.random()*2.8) + "s";
-  starField.appendChild(el);
+const sky = $("sky");
+for(let i = 0; i < 100; i++){
+  const s = document.createElement("i");
+  s.className = i % 4 === 0 ? "star glow" : "star";
+  s.style.left = (Math.random()*100) + "%";
+  s.style.top = (Math.random()*100) + "%";
+  s.style.animationDelay = (Math.random()*3.5) + "s";
+  s.style.animationDuration = (1.8 + Math.random()*2.5) + "s";
+  sky.appendChild(s);
 }
 
-function shootingStar(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const el = document.createElement("div");
-  el.className = "shooting-star";
-  el.style.left = (35 + Math.random()*60) + "%";
-  el.style.top = (Math.random()*55) + "%";
-  starField.appendChild(el);
-  setTimeout(() => el.remove(), 2200);
+function spawnMeteor(){
+  const m = document.createElement("div");
+  m.className = "meteor";
+  m.style.left = (40 + Math.random()*55) + "%";
+  m.style.top = (Math.random()*50) + "%";
+  sky.appendChild(m);
+  setTimeout(() => m.remove(), 2100);
 }
-shootingStar();
-setInterval(shootingStar, 3800);
+spawnMeteor();
+setInterval(spawnMeteor, 3600);
 
-function heart(){
-  const el = document.createElement("span");
-  el.className = "heart";
-  el.textContent = ["♡","♥","✧"][Math.floor(Math.random()*3)];
-  el.style.left = (Math.random()*100) + "%";
-  el.style.fontSize = (12 + Math.random()*13) + "px";
-  const duration = 9 + Math.random()*8;
-  el.style.animationDuration = duration + "s";
-  $("hearts").appendChild(el);
-  setTimeout(() => el.remove(), duration*1000);
+function spawnHeart(){
+  const h = document.createElement("span");
+  h.className = "heart";
+  h.textContent = ["♡","♥","✧"][Math.floor(Math.random()*3)];
+  h.style.left = (Math.random()*100) + "%";
+  h.style.fontSize = (12 + Math.random()*13) + "px";
+  const d = 9 + Math.random()*8;
+  h.style.animationDuration = d + "s";
+  $("hearts").appendChild(h);
+  setTimeout(() => h.remove(), d*1000);
 }
-setInterval(heart, 1500);
+setInterval(spawnHeart, 1500);
 </script>
 </body>
 </html>
