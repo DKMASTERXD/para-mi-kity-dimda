@@ -224,57 +224,6 @@ button{
   letter-spacing:.4px;
 }
 
-'.index-screen{
-  margin:18px auto 0;
-  padding:clamp(22px,5vw,38px);
-  border:1px solid rgba(236,198,255,.24);
-  border-radius:30px;
-  background:linear-gradient(155deg,rgba(24,25,57,.9),rgba(15,13,36,.96));
-  box-shadow:0 22px 75px rgba(0,0,0,.48),0 0 45px rgba(245,167,212,.12),inset 0 1px 0 rgba(255,255,255,.08);
-  position:relative;
-  overflow:hidden;
-}
-.index-screen::before,.index-screen::after{
-  content:"✦";
-  position:absolute;
-  color:rgba(255,216,239,.48);
-  text-shadow:0 0 16px rgba(245,167,212,.7);
-  pointer-events:none;
-}
-.index-screen::before{top:22px;right:26px;font-size:22px;animation:pulseStar 3.2s ease-in-out infinite}
-.index-screen::after{bottom:24px;left:25px;font-size:15px;animation:pulseStar 4s ease-in-out infinite reverse}
-.index-eyebrow{
-  text-align:center;color:#d8c5f2;font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;
-}
-.index-title{
-  text-align:center;font-size:clamp(31px,7vw,44px);font-weight:normal;color:#ffe0f2;
-  text-shadow:0 0 24px rgba(245,167,212,.34);margin:12px 0 8px;
-}
-.index-subtitle{
-  text-align:center;color:#cfc6e3;font-size:14px;line-height:1.7;margin:0 auto 25px;max-width:430px;
-}
-.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.index-item{
-  position:relative;display:flex;align-items:center;gap:13px;text-align:left;min-height:88px;padding:15px 14px;
-  border:1px solid rgba(236,198,255,.19);border-radius:18px;color:#fff1fb;
-  background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
-  transition:transform .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);
-}
-.index-item:hover,.index-item:focus-visible{transform:translateY(-3px);border-color:rgba(255,190,226,.58);background:rgba(245,167,212,.10);box-shadow:0 10px 28px rgba(0,0,0,.2),0 0 22px rgba(245,167,212,.12);outline:none}
-.index-number{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
-  color:#ffe1f2;border:1px solid rgba(255,204,232,.34);background:rgba(245,167,212,.10);font:12px Arial,sans-serif}
-.index-symbol{display:block;font-size:17px;margin-bottom:4px;color:#ffd8ef}
-.index-name{display:block;font-size:14px;line-height:1.35}
-.index-foot{margin:22px 0 0;text-align:center;color:#a9a0c4;font:10px Arial,sans-serif;letter-spacing:1.5px}
-.letter-top-actions{display:flex;justify-content:flex-end;margin:-8px 0 17px}
-.index-back{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045);color:#e9d8f5;font:11px Arial,sans-serif;letter-spacing:.5px;transition:background .2s ease,border-color .2s ease}
-.index-back:hover{background:rgba(245,167,212,.11);border-color:rgba(255,190,226,.48)}
-@media(max-width:480px){
-  .index-grid{grid-template-columns:1fr;gap:9px}
-  .index-item{min-height:72px;padding:12px 13px}
-  .index-screen{padding:24px 17px}
-}
-
 .card{
   position:relative;
   margin:18px auto 0;
@@ -332,6 +281,7 @@ button{
 .card p:nth-child(1){animation-delay:.05s}
 .card p:nth-child(2){animation-delay:.14s}
 .card p:nth-child(3){animation-delay:.23s}
+.card p:nth-child(4){animation-delay:.3s}
 @keyframes lineReveal{
   from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
@@ -342,7 +292,7 @@ button{
   color:var(--accent-soft);
   font-style:italic;
   opacity:0;
-  animation:lineReveal .6s var(--ease) .3s forwards;
+  animation:lineReveal .6s var(--ease) .36s forwards;
   transition:all .5s var(--ease);
 }
 .quote.style-cosmic{
@@ -477,6 +427,30 @@ button{
 .dot.done{
   background:rgba(245,167,212,.58);
 }
+.progress-wrap{
+  margin:18px auto 0;
+  max-width:440px;
+}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  color:#bfb4d8;
+  font:11px Arial,sans-serif;
+  margin-bottom:8px;
+}
+.progress{
+  height:4px;
+  background:rgba(255,255,255,.1);
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress span{
+  display:block;
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--accent-sec),var(--accent));
+  transition:width .55s var(--ease),background .55s var(--ease);
+}
 .controls{
   display:flex;
   justify-content:space-between;
@@ -525,11 +499,19 @@ button{
   color:#efe4f5;
   font-size:16.5px;
 }
+.love-shout{
+  font-weight:bold;
+  letter-spacing:2.5px;
+  color:#ffd8ef!important;
+  font-size:21px!important;
+  text-shadow:0 0 18px rgba(245,167,212,.55);
+  margin:22px auto 12px!important;
+}
 .signature{
   font-style:italic;
   color:#ffc9e7!important;
   font-size:21px!important;
-  margin:22px auto 26px!important;
+  margin:14px auto 26px!important;
 }
 footer{
   text-align:center;
@@ -561,25 +543,20 @@ footer{
     <h1>Para mi<br>estrella favorita</h1>
     <div class="subtitle">Kristhy ♡</div>
     <p class="intro">Hay cosas que merecen más que unas cuantas palabras.<br>Hoy quiero regalarte un pequeño pedacito de mi corazón.</p>
-    <button class="primary" id="start">Descubrir la carta ✦</button>
+    <button class="primary" id="start">Abrir mi carta ♡</button>
     <div class="hint">Hecha especialmente para ti · sin prisa, lee cada pedacito</div>
   </section>
 
-  <section class="index-screen screen" id="index">
-    <div class="index-eyebrow">✧ Un pequeño mapa de nuestro universo ✧</div>
-    <h2 class="index-title">Elige tu estrella</h2>
-    <p class="index-subtitle">Cada una guarda un pedacito de lo que quiero decirte. Puedes recorrerlas a tu ritmo.</p>
-    <div class="index-grid" id="indexGrid"></div>
-    <div class="index-foot">SEIS PEQUEÑOS CAPÍTULOS · UN MISMO CARIÑO ♡</div>
-  </section>
-
   <section class="card screen theme-0" id="letter">
-    <div class="letter-top-actions"><button class="index-back" id="showIndex">✧ Volver al índice</button></div>
     <div class="card-badge" id="kicker">01 · Un comienzo</div>
     <h2 id="title">Eres mi universo</h2>
     <div id="content"></div>
     <div class="decor" id="decor">✧ ♡ ✧</div>
     <div class="dots" id="dots"></div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="progressText">Parte 1 de 6</span><span id="percent">17%</span></div>
+      <div class="progress"><span id="bar"></span></div>
+    </div>
     <div class="controls">
       <button class="navbtn secondary" id="back">← Anterior</button>
       <button class="navbtn" id="next">Siguiente →</button>
@@ -590,6 +567,7 @@ footer{
     <div class="decor">♡ ✦ ♡</div>
     <h3>Y si vuelves a olvidarlo...</h3>
     <p>Quiero que recuerdes que eres alguien inmensamente especial para mí. Gracias por existir, por coincidir conmigo y por hacer que mi mundo tenga una estrella tan bonita.</p>
+    <p class="love-shout">TE AMUUU MI KITYYY</p>
     <p class="signature">Con todo mi cariño,<br>Deyvid ♡</p>
     <button class="primary" id="restart">Volver a leer ♡</button>
   </section>
@@ -645,7 +623,8 @@ const sections = [
   floaterChars:["✧","♡","·"],
   p:[
    "Gracias por escucharme incluso cuando ni yo mismo sé cómo explicar lo que siento. Gracias por estar, por tenerme paciencia y por hacerme sentir acompañado.",
-   "Contigo puedo ser yo mismo, hablar de cualquier tontería o contarte las cosas que llevo dentro. Me hace feliz saber que puedo compartir contigo tanto mis pensamientos más simples como aquellas cosas que de verdad me importan.",
+   "Sé que a veces te cuesta expresarte, pero quiero que tengas clarísimo que siempre voy a estar aquí para ti, haciéndote reír y recordándote que nunca eres una carga para nadie. Eres muy fuerte, inteligente y tienes un corazón gigante.",
+   "Contigo puedo ser yo mismo, hablar de cualquier tontería o contarte las cosas que llevo dentro. Hay algo que siempre nos decimos y que llevo grabado: Tú y yo, yo y tú💗.",
    "Valoro muchísimo tu forma de estar presente. Quizás no siempre encuentre las palabras para agradecerlo, pero nunca quiero que pienses que esos detalles pasan desapercibidos."
   ],
   q:"Qué bonito es encontrar a alguien con quien el corazón puede descansar."
@@ -720,23 +699,6 @@ sections.forEach((_, i) => {
   dotsContainer.appendChild(d);
 });
 
-const indexGrid = $("indexGrid");
-sections.forEach((section, i) => {
-  const item = document.createElement("button");
-  item.type = "button";
-  item.className = "index-item";
-  item.innerHTML = `
-    <span class="index-number">${String(i + 1).padStart(2, "0")}</span>
-    <span><span class="index-symbol">${section.d}</span><span class="index-name">${section.t}</span></span>
-  `;
-  item.addEventListener("click", () => {
-    if(busy) return;
-    index = i;
-    switchScreen($("index"), $("letter"), "next", renderSection);
-  });
-  indexGrid.appendChild(item);
-});
-
 function updateDots(){
   const all = dotsContainer.querySelectorAll(".dot");
   all.forEach((d, i) => {
@@ -763,6 +725,10 @@ function renderSection(){
   $("content").innerHTML =
     s.p.map(x => `<p>${x}</p>`).join("") +
     `<div class="quote ${s.quoteStyle}">${s.q}</div>`;
+  $("progressText").textContent = `Parte ${index + 1} de ${sections.length}`;
+  const pct = Math.round(((index + 1) / sections.length) * 100);
+  $("percent").textContent = pct + "%";
+  $("bar").style.width = pct + "%";
   $("back").disabled = index === 0;
   $("next").textContent = index === sections.length - 1 ? "Terminar ♡" : "Siguiente →";
   updateDots();
@@ -820,21 +786,8 @@ function changeCard(dir){
 }
 
 $("start").addEventListener("click", () => {
-  renderIndex();
-  switchScreen($("welcome"), $("index"), "next");
-});
-
-function renderIndex(){
-  const items = indexGrid.querySelectorAll(".index-item");
-  items.forEach((item, i) => {
-    item.style.borderColor = i === index ? "rgba(255,190,226,.48)" : "";
-    item.style.background = i === index ? "rgba(245,167,212,.095)" : "";
-  });
-}
-
-$("showIndex").addEventListener("click", () => {
-  renderIndex();
-  switchScreen($("letter"), $("index"), "prev");
+  index = 0;
+  switchScreen($("welcome"), $("letter"), "next", renderSection);
 });
 
 $("back").addEventListener("click", () => {
